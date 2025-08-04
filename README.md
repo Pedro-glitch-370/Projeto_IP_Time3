@@ -10,8 +10,8 @@ Este é um projeto desenvolvido para a disciplina de Introdução à Programaç�
 
 🛠 Tecnologias Utilizadas
 
-    Python 3.x
-    Pygame (versão recomendada: 2.x)
+    Python 3.12.11
+    Pygame (versão recomendada: 3.12.11)
 
 🚀 Como Rodar o Projeto
 Certifique-se de ter o Python 3 instalado em seu sistema.
@@ -29,7 +29,8 @@ python main.py
 
 🎮 Sobre o Jogo
 
-(Aqui você pode descrever o estilo do jogo, por exemplo: "Um jogo de plataforma onde o jogador precisa coletar moedas e evitar inimigos para chegar ao final da fase.")
+Um jogo de plataforma e puzzle onde você controla um belo estudante da UFPE. Seu nome? Zé Pytomba. Ele, infelizmente, estava descansando em um pé de pitomba e acabou se engasgando com sua fruta favorita (ironia do destino, talvez?). Mas o incrível professor Pedro, perito em saúde e computação, fez uma máquina para ajudar nosso Zé Pytomba a voltar à vida.
+Porém, algo deu errado e isso fez Zé Pytomba voltar apenas como espírito. Então, por favor, ajude Zé Pytomba a recuperar todas as peças necessárias para a máquina voltar a funcionar.
 
 O jogo possui:
 
