@@ -59,4 +59,4 @@ Programação orientada a objetos (caso aplicável)
 
 👥 Autoria
 
-Este projeto foi desenvolvido por: Seu Nome Aqui (Aluno da disciplina de Introdução à Programação – [Nome da Instituição])
+Este projeto foi desenvolvido por: ítalo, Pedro, valci, ezequiel, vinícius e anderson na disciplina de Introdução à Programação – UFPE
