@@ -21,7 +21,7 @@ pip install pygame
 
  Clone o repositório:
 
-git clone https://github.com/seu-usuario/nome-do-repositorio.git cd nome-do-repositorio
+git clone https://github.com/Pedro-glitch-370/Projeto_IP_Time3 cd Projeto_IP_Time3
 
 Execute o jogo:
 
