@@ -29,7 +29,7 @@ python main.py
 
 🎮 Sobre o Jogo
 
-Um jogo de plataforma e puzzle onde você controla um belo estudante da UFPE. Seu nome? Zé Pytomba. Ele, infelizmente, estava descansando em um pé de pitomba e acabou se engasgando com sua fruta favorita (ironia do destino, talvez?). Mas o incrível professor Pedro, perito em saúde e computação, fez uma máquina para ajudar nosso Zé Pytomba a voltar à vida.
+Um jogo de plataforma e puzzle onde você controla um belo estudante da UFPE. Seu nome? Zé Pytomba. Ele estava descansando em um pé de pitomba e, infelizmente, acabou se engasgando com sua fruta favorita (ironia do destino, talvez?). Mas o incrível professor Pedro, perito em saúde e computação, fez uma máquina para ajudar nosso Zé Pytomba a voltar à vida.
 Porém, algo deu errado e isso fez Zé Pytomba voltar apenas como espírito. Então, por favor, ajude Zé Pytomba a recuperar todas as peças necessárias para a máquina voltar a funcionar.
 
 O jogo possui:
@@ -60,4 +60,4 @@ Programação orientada a objetos (caso aplicável)
 
 👥 Autoria
 
-Este projeto foi desenvolvido por: ítalo, Pedro, valci, ezequiel, vinícius e anderson na disciplina de Introdução à Programação – UFPE
+Este projeto foi desenvolvido por: Ítalo, Pedro, Valci, Ezequiel, Vinícius e Anderson na disciplina de Introdução à Programação – UFPE
