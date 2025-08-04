@@ -40,8 +40,6 @@ Controles via teclado
 
 Fases ou desafios
 
-Sistema de pontuação (opcional)
-
 Sons e efeitos visuais simples
 
 📚 Conteúdos Aplicados
