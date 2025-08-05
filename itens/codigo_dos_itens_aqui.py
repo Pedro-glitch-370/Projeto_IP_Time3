@@ -1,5 +1,31 @@
 import pygame
 
+#TEMPORÁRIO
+
+class Mola:
+    def __init__(self):
+        pass
+
+    def pular(self):
+        for evento in pygame.event.get():
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_W:
+                    gravidade -= 20 #temporário
+
+class Tiro:
+    def __init__(self):
+        pass
+
+    def atirar(self):
+        for evento in pygame.event.get():
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_J:
+                    tiro = True #temporário
+
+
+#######################################################################
+
+
 #informação de cada tipo de item
 class TipoItem:
     def __init__(self, nome, icone, tamanho_stack = 1):
