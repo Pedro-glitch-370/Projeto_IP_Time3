@@ -1,5 +1,9 @@
 import pygame
 from sys import exit
+from itens.codigo_dos_itens_aqui import TipoItem
+
+
+
 pygame.init()
 
 # tela do jogo
@@ -29,6 +33,14 @@ esta_no_chao = True
 
 clock = pygame.time.Clock() # responsável pela quantidade de frames por segundo
 
+itens = []
+item1 = TipoItem('Zé Invertido parado', 'assets/sprite Zé Pythomba/inverse zé-pythonba stand.png',
+                 (150, 213), 0.66, (700, 50), 0.4)
+item2 = TipoItem('Zé Invertido andando', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
+                 (270, 213), 0.66, (750, 50), 0.4)
+itens.append(item1)
+itens.append(item2)
+
 # loop principal do jogo
 while True:
     
@@ -51,6 +63,11 @@ while True:
         tela.blit(tela_sup, (0, 0))
         tela.blit(plataforma_normal_sup, plataforma_normal_ret)
         tela.blit(plataforma_invertida_sup,plataforma_invertida_ret)
+
+        for item in itens:
+            item.desenhar(tela)
+            item.checar_colisao(ze_normal_ret)
+            item.colocar_no_inventario(tela)
 
         # Movimentação do personagem
         if teclas[pygame.K_a]:

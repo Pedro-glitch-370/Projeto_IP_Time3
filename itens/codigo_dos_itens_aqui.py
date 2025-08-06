@@ -1,3 +1,5 @@
+import pygame
+
 class TipoItem:
     def __init__(self, nome, imagem, posicao, escala, posicao_invent, escala_invent):
         self.nome = nome
@@ -23,18 +25,3 @@ class TipoItem:
     def colocar_no_inventario(self, tela):
         if self.coletado:
             tela.blit(self.imagem_item_invent, self.item_invent_ret)
-
-#itens - FORA do while True
-itens = []
-item1 = TipoItem('Zé Invertido parado', 'assets\sprite Zé Pythomba\inverse zé-pythonba stand.png',
-                 (150, 213), 0.66, (700, 50), 0.4)
-item2 = TipoItem('Zé Invertido andando', 'assets\sprite Zé Pythomba\inverse ze-pythonba walk.png',
-                 (270, 213), 0.66, (750, 50), 0.4)
-itens.append(item1)
-itens.append(item2)
-
-#coleta - DENTRO do while True
-for item in itens:
-    item.desenhar(tela)
-    item.checar_colisao(ze_normal_ret)
-    item.colocar_no_inventario(tela)
