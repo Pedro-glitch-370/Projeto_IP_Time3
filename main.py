@@ -2,6 +2,7 @@ import pygame
 from sys import exit
 from itens.codigo_dos_itens_aqui import TipoItem
 from personagem.personagem import jogador
+from niveis.niveis import CriarNivel
 
 
 pygame.init()
@@ -11,11 +12,16 @@ tela = pygame.display.set_mode((800, 500))
 pygame.display.set_caption('As aventuras de Pytomba')
 
 # Cenário
+tela = pygame.display.set_mode((800, 500))
+pygame.display.set_caption('As aventuras de Pytomba')
+
+# Cenário
 tela_sup = pygame.image.load('assets/background/background ze python.png')
-plataforma_normal_sup = pygame.image.load('assets/scenario/chao normal.png')
-plataforma_normal_ret = plataforma_normal_sup.get_rect(bottomleft=(0, 250))
-plataforma_invertida_sup = pygame.image.load('assets/scenario/chao mundo invertido.png')
-plataforma_invertida_ret = plataforma_invertida_sup.get_rect(topleft=(0, 250))
+
+plataforma_normal_sup = CriarNivel(pygame.image.load('assets/scenario/chao normal.png'))
+plataforma_normal_ret = plataforma_normal_sup.criar_retangulo({'bottomleft':(0,250)})
+plataforma_invertida_sup = CriarNivel(pygame.image.load('assets/scenario/chao mundo invertido.png'))
+plataforma_invertida_ret = plataforma_invertida_sup.criar_retangulo({'topleft':(0, 250)})
 
 player = jogador() # objeto do jogador
 
@@ -40,22 +46,27 @@ while True:
             pygame.quit()
             exit()
 
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_SPACE:
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_SPACE and player.no_chao:
             player.pulo()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and player.no_chao:
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and player.no_chao and not player.invertido:
             player.inverter_mundo_inferior()
+            player.hit_box.top = plataforma_invertida_ret.bottom
         
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and player.no_chao:
             player.inverter_mundo_superior()
-
 
     if executando:
 
         # Cenário
         tela.blit(tela_sup, (0, 0))
-        tela.blit(plataforma_normal_sup, plataforma_normal_ret)
-        tela.blit(plataforma_invertida_sup, plataforma_invertida_ret)
+        tela.blit(plataforma_normal_sup.imagem, plataforma_normal_ret)
+        tela.blit(plataforma_invertida_sup.imagem, plataforma_invertida_ret)
+
+        for item in itens:
+            item.desenhar(tela)
+            item.checar_colisao(player.hit_box)
+            item.colocar_no_inventario(tela)
 
         # Movimentação do personagem
         player.movimento()
@@ -70,10 +81,11 @@ while True:
         player.update()
 
         # printa o personagem na tela
-        tela.blit(player.ze, player.hit_box)
+        if not player.invertido:
+            tela.blit(player.ze, player.hit_box)
         if player.invertido:
             ze_invertido = pygame.transform.flip(player.ze, False, True)
-            tela.blit(ze_invertido, player.hit_box.move(0, 200))
+            tela.blit(ze_invertido, player.hit_box)
 
 
     pygame.display.update()

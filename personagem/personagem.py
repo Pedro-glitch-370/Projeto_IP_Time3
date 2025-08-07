@@ -1,16 +1,17 @@
 import pygame
 
-class jogador(pygame.sprite.Sprite):
+class jogador:
     def __init__(self):
         super().__init__()
     
         self.parado_para_direita = pygame.transform.rotozoom(
-            pygame.image.load('/home/valci/Documents/GitHub/Projeto_IP_Time3/assets/sprite Zé Pythomba/ze-pythonba stand.png').convert_alpha(),
+            pygame.image.load('assets/sprite Zé Pythomba/ze-pythonba stand.png').convert_alpha(),
             0,
             0.66
         ) # armazena o jogador parado para direita (direção original da imagem)
+        
         self.andando_para_direita = pygame.transform.rotozoom(
-            pygame.image.load('/home/valci/Documents/GitHub/Projeto_IP_Time3/assets/sprite Zé Pythomba/ze-pythonba walk.png').convert_alpha(),
+            pygame.image.load('assets/sprite Zé Pythomba/ze-pythonba walk.png').convert_alpha(),
             0,
             0.66
         ) # armazena o jogador andando para direita (direção original da imagem)
@@ -42,24 +43,32 @@ class jogador(pygame.sprite.Sprite):
             self.hit_box.x -= 3
             self.direcao = 'esquerda'
 
+    def pulo(self):
+        '''pula'''
+        if not self.invertido:
+            self.velocidade_vertical = -13
+            self.no_chao = False
+
+        if self.invertido:
+            self.velocidade_vertical = 13
+            self.no_chao = False
+
     def gravidade(self):
         '''implementa a gravidade do zé'''
         self.velocidade_vertical += self.gravidade_do_personagem
         self.hit_box.y += self.velocidade_vertical
         
-        if self.hit_box.bottom >= 213:
+        # Limite inferior (mundo normal)
+        if self.hit_box.bottom >= 213 and not self.invertido:
             self.hit_box.bottom = 213
             self.no_chao = True
             self.velocidade_vertical = 0
-        if self.hit_box.top <= 160 and self.invertido:
+
+        # Limite superior (mundo invertido)
+        if self.hit_box.top <= 288 and self.invertido:
+            self.hit_box.top = 288
             self.no_chao = True
             self.velocidade_vertical = 0
-
-
-    def pulo(self):
-        if self.no_chao:
-            self.velocidade_vertical = -13
-            self.no_chao = False
 
     def update(self):
         '''junta tudo em uma só implementação, além de mudar os sprites do zé'''
@@ -79,39 +88,16 @@ class jogador(pygame.sprite.Sprite):
             else:
                 self.ze = self.parado_para_esquerda
         
-    def inverter_mundo_inferior(self):
-        '''inverte o mundo para o invertido'''
-        self.parado_para_direita = pygame.transform.rotozoom(
-            pygame.image.load('/home/valci/Documents/GitHub/Projeto_IP_Time3/assets/sprite Zé Pythomba/inverse zé-pythonba stand.png').convert_alpha(),
-            0,
-            0.66
-        ) # armazena o jogador parado para direita (direção original da imagem)
-
-        self.andando_para_direita = pygame.transform.rotozoom(
-            pygame.image.load('/home/valci/Documents/GitHub/Projeto_IP_Time3/assets/sprite Zé Pythomba/inverse ze-pythonba walk.png').convert_alpha(),
-            0,
-            0.66
-        ) # armazena o jogador andando para direita (direção original da imagem)
-
-        # inverte as imagens
-        self.parado_para_esquerda = pygame.transform.flip(self.parado_para_direita, True, False)
-        self.andando_para_esquerda = pygame.transform.flip(self.andando_para_direita, True, False)
-
-        
-        self.invertido = True
-        self.gravidade_do_personagem = -1
-        
-    
     def inverter_mundo_superior(self):
         '''inverte o mundo para o normal'''
         self.parado_para_direita = pygame.transform.rotozoom(
-            pygame.image.load('/home/valci/Documents/GitHub/Projeto_IP_Time3/assets/sprite Zé Pythomba/ze-pythonba stand.png').convert_alpha(),
+            pygame.image.load('assets/sprite Zé Pythomba/ze-pythonba stand.png').convert_alpha(),
             0,
             0.66
         ) # armazena o jogador parado para direita (direção original da imagem)
 
         self.andando_para_direita = pygame.transform.rotozoom(
-            pygame.image.load('/home/valci/Documents/GitHub/Projeto_IP_Time3/assets/sprite Zé Pythomba/ze-pythonba walk.png').convert_alpha(),
+            pygame.image.load('assets/sprite Zé Pythomba/ze-pythonba walk.png').convert_alpha(),
             0,
             0.66
         ) # armazena o jogador andando para direita (direção original da imagem)
@@ -121,7 +107,27 @@ class jogador(pygame.sprite.Sprite):
         self.andando_para_esquerda = pygame.transform.flip(self.andando_para_direita, True, False)
         self.invertido = False
         self.gravidade_do_personagem = 1
-    
 
+    def inverter_mundo_inferior(self):
+        '''inverte o mundo para o invertido'''
+        self.parado_para_direita = pygame.transform.rotozoom(
+            pygame.image.load('assets/sprite Zé Pythomba/inverse zé-pythonba stand.png').convert_alpha(),
+            0,
+            0.66
+        ) # armazena o jogador parado para direita (direção original da imagem)
 
+        self.andando_para_direita = pygame.transform.rotozoom(
+            pygame.image.load('assets/sprite Zé Pythomba/inverse ze-pythonba walk.png').convert_alpha(),
+            0,
+            0.66
+        ) # armazena o jogador andando para direita (direção original da imagem)
 
+        # inverte as imagens
+        self.parado_para_esquerda = pygame.transform.flip(self.parado_para_direita, True, False)
+        self.andando_para_esquerda = pygame.transform.flip(self.andando_para_direita, True, False)
+        self.invertido = True
+
+        if not self.no_chao:
+            self.gravidade_do_personagem = 0
+        else:
+            self.gravidade_do_personagem = -1
