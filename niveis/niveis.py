@@ -1,10 +1,3 @@
-from os import path
-import pygame
-
-level_1 = []
-level_2 = []
-level_3 = []
-
 import pygame
 
 class CriarNivel:
@@ -21,4 +14,5 @@ class CriarNivel:
             self.ret = self.escalado.get_rect(**posicao)
         else:
             self.ret = self.imagem.get_rect(**posicao)
+
         return self.ret
