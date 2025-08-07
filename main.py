@@ -4,23 +4,6 @@ from itens.codigo_dos_itens_aqui import TipoItem
 from personagem.personagem import jogador
 from niveis.niveis import CriarNivel
 
-
-class CriarNivel:
-    def __init__(self, imagem):
-        self.imagem = imagem
-        self.escalado = None
-
-    def escalar(self, angulo, escala):
-        self.escalado = pygame.transform.rotozoom(self.imagem, angulo, escala)
-        return self.escalado
-
-    def criar_retangulo(self, posicao):
-        if self.escalado != None:
-            self.ret = self.escalado.get_rect(**posicao)
-        else:
-            self.ret = self.imagem.get_rect(**posicao)
-        return self.ret
-
 pygame.init()
 
 # tela do jogo
@@ -40,7 +23,6 @@ plataforma_invertida_sup = CriarNivel(pygame.image.load('assets/scenario/chao mu
 plataforma_invertida_ret = plataforma_invertida_sup.criar_retangulo({'topleft':(0, 250)})
 
 player = jogador() # objeto do jogador
-
 
 clock = pygame.time.Clock()
 
@@ -101,7 +83,6 @@ while True:
         if player.invertido:
             ze_invertido = pygame.transform.flip(player.ze, False, True)
             tela.blit(ze_invertido, player.hit_box)
-
 
     pygame.display.update()
     clock.tick(60)
