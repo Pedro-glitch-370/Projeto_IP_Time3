@@ -14,4 +14,5 @@ class CriarNivel:
             self.ret = self.escalado.get_rect(**posicao)
         else:
             self.ret = self.imagem.get_rect(**posicao)
+
         return self.ret

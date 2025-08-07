@@ -5,6 +5,22 @@ from personagem.personagem import jogador
 from niveis.niveis import CriarNivel
 
 
+class CriarNivel:
+    def __init__(self, imagem):
+        self.imagem = imagem
+        self.escalado = None
+
+    def escalar(self, angulo, escala):
+        self.escalado = pygame.transform.rotozoom(self.imagem, angulo, escala)
+        return self.escalado
+
+    def criar_retangulo(self, posicao):
+        if self.escalado != None:
+            self.ret = self.escalado.get_rect(**posicao)
+        else:
+            self.ret = self.imagem.get_rect(**posicao)
+        return self.ret
+
 pygame.init()
 
 # tela do jogo
@@ -25,16 +41,15 @@ plataforma_invertida_ret = plataforma_invertida_sup.criar_retangulo({'topleft':(
 
 player = jogador() # objeto do jogador
 
+
 clock = pygame.time.Clock()
 
 # Itens
-itens = []
 item1 = TipoItem('Zé Invertido parado', 'assets/sprite Zé Pythomba/inverse zé-pythonba stand.png',
                  (150, 213), 0.66, (700, 50), 0.4)
 item2 = TipoItem('Zé Invertido andando', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
                  (270, 213), 0.66, (750, 50), 0.4)
-itens.append(item1)
-itens.append(item2)
+itens = [item1, item2]
 
 # Loop principal do jogo
 while True:
