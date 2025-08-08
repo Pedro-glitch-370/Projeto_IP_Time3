@@ -1,7 +1,7 @@
 import pygame
 from sys import exit
-from itens.codigo_dos_itens_aqui import TipoItem
-from personagem.personagem import jogador
+from itens.item import TipoItem
+from personagem.personagem2 import jogador
 from niveis.niveis import CriarNivel
 
 pygame.init()
