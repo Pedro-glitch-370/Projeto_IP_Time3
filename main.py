@@ -1,7 +1,8 @@
 import pygame
 from sys import exit
 from itens.codigo_dos_itens_aqui import TipoItem
-from personagem.personagem import jogador
+from personagem.personagem2 import sprites
+from personagem.personagem2 import jogador
 from niveis.niveis import CriarNivel
 
 
@@ -101,7 +102,6 @@ while True:
         if player.invertido:
             ze_invertido = pygame.transform.flip(player.ze, False, True)
             tela.blit(ze_invertido, player.hit_box)
-
 
     pygame.display.update()
     clock.tick(60)
