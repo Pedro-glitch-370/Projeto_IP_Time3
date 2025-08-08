@@ -17,8 +17,8 @@ class TipoItem:
         if self.visivel:
             tela.blit(self.imagem_escalada, self.item_ret)
     
-    def checar_colisao(self, ze_normal_ret):
-        if self.visivel and self.item_ret.colliderect(ze_normal_ret):
+    def checar_colisao(self, hit_box):
+        if self.visivel and self.item_ret.colliderect(hit_box):
             self.visivel = False
             self.coletado = True
     

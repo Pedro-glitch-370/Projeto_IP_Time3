@@ -1,13 +1,14 @@
 import pygame
 
 def escala(imagem, angulo, escala):
-
-        imagem = pygame.image.load(imagem)
-        escalado = pygame.transform.rotozoom(imagem.convert_alpha(), angulo, escala)
-        return escalado
+    '''escala as imagens para um tamanho ideal'''
+    imagem = pygame.image.load(imagem)
+    escalado = pygame.transform.rotozoom(imagem.convert_alpha(), angulo, escala)
+    return escalado
 
 
 def movimento_de_ze(sprite):
+    '''implementa os movimenos de zé'''
     andando_para_direita = pygame.transform.rotozoom(
         pygame.image.load(sprite).convert_alpha(),
         0,
@@ -18,53 +19,30 @@ def movimento_de_ze(sprite):
     return andando_para_esquerda, andando_para_direita
 
 
-def ze_animado(caminha):
-        
-        caminho = 'assets/sprite Zé Pythomba/animaçoes do ze normal'
+def ze_animado(caminho):
+    ''''''
+    sprites_direita = [
+    (escala(caminho + f'/ze_{i}.png', 0, 0.66)) for i in range(1, 5)
+    ]
 
-        sprites = [
-        (escala(caminho + f'/ze_{i}.png', 0, 0.66)) for i in range(1, 5)
-        ]
+    sprite_atual = 0
+    parado_para_direita = sprites_direita[sprite_atual] # pega cada um dos sprites
 
-        sprite_atual = 0
-        parado_para_direita = sprites[sprite_atual] # pega cada um dos sprites
+    # faz um flip em todas as imagens da animação dele parado para esquerda
+    sprites_esquerda = []
+    for sprite in sprites_direita:
+        sprites_esquerda.append(pygame.transform.flip(sprite, True, False))
 
-        # faz um flip em todas as imagens da animação dele parado para esquerda
-        sprites_esquerda = []
-        for sprite in sprites:
-            sprites_esquerda.append(pygame.transform.flip(sprite, True, False))
+    sprite_atual = 0
+    parado_para_esquerda = sprites_esquerda[sprite_atual]
+    return parado_para_esquerda, parado_para_direita, sprite_atual, sprites_esquerda, sprites_direita
 
-        sprite_atual = 0
-        parado_para_esquerda = sprites_esquerda[sprite_atual]
 class jogador:
     def __init__(self):
         super().__init__()
 
-        # sprites de animação quando parado para a direita
-        caminho = 'assets/sprite Zé Pythomba/animaçoes do ze normal'
-
-        self.sprites = [
-        (escala(caminho + f'/ze_{i}.png', 0, 0.66)) for i in range(1, 5)
-        ]
-
-        self.sprite_atual = 0
-        self.parado_para_direita = self.sprites[self.sprite_atual] # pega cada um dos sprites
-
-        # faz um flip em todas as imagens da animação dele parado para esquerda
-        self.sprites_esquerda = []
-        for sprite in self.sprites:
-            self.sprites_esquerda.append(pygame.transform.flip(sprite, True, False))
-
-        self.sprite_atual = 0
-        self.parado_para_esquerda = self.sprites_esquerda[self.sprite_atual]
-
-
-        # animação do mundo invertido
-
-
-
-
-
+        # armazena os sprites atuais dele parado para animação
+        self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes do ze normal')
 
         # armazena o sprite dele andando para direita
         self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/ze-pythonba walk.png')
@@ -83,19 +61,20 @@ class jogador:
 
 
     def animacao(self):
+        '''Faz toda a animação do sprite do ze quando ele esté parado'''
 
-        self.sprite_atual += 0.07
-        if self.sprite_atual >= len(self.sprites):
+        self.sprite_atual += 0.07 # velocidade de 'troca'
+        if self.sprite_atual >= len(self.sprites_direita): # troca as animações da direita 
             self.sprite_atual = 0
-        self.parado_para_direita = self.sprites[int(self.sprite_atual)]
+        self.parado_para_direita = self.sprites_direita[int(self.sprite_atual)]
 
-        if self.sprite_atual >= len(self.sprites_esquerda):
+        if self.sprite_atual >= len(self.sprites_esquerda): # troca as animações da esquerda
             self.sprite_atual = 0
         self.parado_para_esquerda = self.sprites_esquerda[int(self.sprite_atual)]
 
 
     def movimento(self):
-        '''implementa a movimentação do ze (direita e esquerda)'''
+        '''Implementa a movimentação do zé (direita e esquerda)'''
         teclas = pygame.key.get_pressed()
         
         if teclas[pygame.K_d]:
@@ -116,7 +95,7 @@ class jogador:
             self.no_chao = False
 
     def gravidade(self):
-        '''implementa a gravidade do zé'''
+        '''Implementa a gravidade do zé'''
         self.velocidade_vertical += self.gravidade_do_personagem
         self.hit_box.y += self.velocidade_vertical
         
@@ -133,8 +112,8 @@ class jogador:
             self.velocidade_vertical = 0
 
     def update(self):
-        '''junta tudo em uma só implementação, além de mudar os sprites do zé'''
-        self.movimento()
+        '''Junta tudo em uma só implementação, faz as atualizações das sprites dele andando, parado e atualiza a gravidade'''
+        self.movimento() 
         self.gravidade()
         self.animacao()
         
@@ -153,58 +132,24 @@ class jogador:
         
     def inverter_mundo_superior(self):
         '''inverte o mundo para o normal'''
-        self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/ze-pythonba walk.png')
 
         # sprites de animação quando parado para a direita
-        caminho = 'assets/sprite Zé Pythomba/animaçoes do ze normal'
+        self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes do ze normal')
 
-        self.sprites = [
-        (escala(caminho + f'/ze_{i}.png', 0, 0.66)) for i in range(1, 5)
-        ]
+        # prites de animação quando andando para a direita
+        self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/ze-pythonba walk.png')
 
-        self.sprite_atual = 0
-        self.parado_para_direita = self.sprites[self.sprite_atual] # pega cada um dos sprites
-
-        # faz um flip em todas as imagens da animação dele parado para esquerda
-        self.sprites_esquerda = []
-        for sprite in self.sprites:
-            self.sprites_esquerda.append(pygame.transform.flip(sprite, True, False))
-
-        self.sprite_atual = 0
-        self.parado_para_esquerda = self.sprites_esquerda[self.sprite_atual]
-
-        
         self.invertido = False
         self.gravidade_do_personagem = 1
 
     def inverter_mundo_inferior(self):
         '''inverte o mundo para o invertido'''
 
+        # sprites de animação quando parado para a direita
+        self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes ze invertido')
+
+        # prites de animação quando andando para a direita
         self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/inverse ze-pythonba walk.png')
 
-        # sprites de animação quando parado para a direita
-        caminho = 'assets/sprite Zé Pythomba/animacoes ze invertido'
-
-        self.sprites = [
-        (escala(caminho + f'/ze_{i}.png', 0, 0.66)) for i in range(1, 5)
-        ]
-
-        self.sprite_atual = 0
-        self.parado_para_direita = self.sprites[self.sprite_atual] # pega cada um dos sprites
-
-        # faz um flip em todas as imagens da animação dele parado para esquerda
-        self.sprites_esquerda = []
-        for sprite in self.sprites:
-            self.sprites_esquerda.append(pygame.transform.flip(sprite, True, False))
-
-        self.sprite_atual = 0
-        self.parado_para_esquerda = self.sprites_esquerda[self.sprite_atual]
-
-        self.parado_para_esquerda = pygame.transform.flip(self.parado_para_direita, True, False)
-
         self.invertido = True
-
-        if not self.no_chao:
-            self.gravidade_do_personagem = 0
-        else:
-            self.gravidade_do_personagem = -1
+        self.gravidade_do_personagem = -1
