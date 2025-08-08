@@ -5,7 +5,15 @@ from personagem.personagem2 import jogador
 from niveis.niveis import CriarNivel
 
 pygame.init()
-
+class Parede(pygame.sprite.Sprite):
+    def __init__(self,x,y,invertido=0):
+        super().__init__()
+        if invertido:
+            self.image = pygame.image.load('assets\scenario\obstaculo invertido (fase 1) (1).png')
+            self.rect = self.image.get_rect(topleft = (x,y))
+        else:
+            self.image = pygame.image.load('assets\scenario\obstaculo (fase 1).png')
+            self.rect = self.image.get_rect(bottomleft = (x,y))
 # tela do jogo
 tela = pygame.display.set_mode((800, 500))
 pygame.display.set_caption('As aventuras de Pytomba')
@@ -17,6 +25,10 @@ plataforma_normal_sup = CriarNivel(pygame.image.load('assets/scenario/chao norma
 plataforma_normal_ret = plataforma_normal_sup.criar_retangulo({'bottomleft':(0,250)})
 plataforma_invertida_sup = CriarNivel(pygame.image.load('assets/scenario/chao mundo invertido.png'))
 plataforma_invertida_ret = plataforma_invertida_sup.criar_retangulo({'topleft':(0, 250)})
+primeiro_nivel = pygame.sprite.Group()
+primeiro_nivel.add(Parede(235,211))
+primeiro_nivel.add(Parede(507,288,1))
+
 
 player = jogador() # objeto do jogador
 
@@ -56,7 +68,8 @@ while True:
         tela.blit(tela_sup, (0, 0))
         tela.blit(plataforma_normal_sup.imagem, plataforma_normal_ret)
         tela.blit(plataforma_invertida_sup.imagem, plataforma_invertida_ret)
-
+        primeiro_nivel.draw(tela)
+      
         for item in itens:
             item.desenhar(tela)
             item.checar_colisao(player.hit_box)
