@@ -11,10 +11,6 @@ tela = pygame.display.set_mode((800, 500))
 pygame.display.set_caption('As aventuras de Pytomba')
 
 # Cenário
-tela = pygame.display.set_mode((800, 500))
-pygame.display.set_caption('As aventuras de Pytomba')
-
-# Cenário
 tela_sup = pygame.image.load('assets/background/background ze python.png')
 
 plataforma_normal_sup = CriarNivel(pygame.image.load('assets/scenario/chao normal.png'))
