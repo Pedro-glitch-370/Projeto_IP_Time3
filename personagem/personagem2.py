@@ -57,8 +57,7 @@ class jogador:
         self.gravidade_do_personagem = 1
         self.no_chao = True
         self.invertido = False
-
-
+        self.mola = False
 
     def animacao(self):
         '''Faz toda a animação do sprite do ze quando ele esté parado'''
@@ -71,7 +70,6 @@ class jogador:
         if self.sprite_atual >= len(self.sprites_esquerda): # troca as animações da esquerda
             self.sprite_atual = 0
         self.parado_para_esquerda = self.sprites_esquerda[int(self.sprite_atual)]
-
 
     def movimento(self):
         '''Implementa a movimentação do zé (direita e esquerda)'''
@@ -86,13 +84,14 @@ class jogador:
 
     def pulo(self):
         '''pula'''
-        if not self.invertido:
-            self.velocidade_vertical = -13
-            self.no_chao = False
+        if self.mola:
+            if not self.invertido:
+                self.velocidade_vertical = -13
+                self.no_chao = False
 
-        if self.invertido:
-            self.velocidade_vertical = 13
-            self.no_chao = False
+            if self.invertido:
+                self.velocidade_vertical = 13
+                self.no_chao = False
 
     def gravidade(self):
         '''Implementa a gravidade do zé'''

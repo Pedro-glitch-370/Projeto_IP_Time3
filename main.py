@@ -23,11 +23,12 @@ player = jogador() # objeto do jogador
 clock = pygame.time.Clock()
 
 # Itens
-item1 = TipoItem('Zé Invertido andando', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
-                 (150, 213), 0.4, (700, 50), 0.4)
+item1 = TipoItem('mola', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
+                 (150, 213), 0.66, (700, 50), 0.4)
 item2 = TipoItem('Zé Invertido andando', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
                  (270, 213), 0.66, (750, 50), 0.4)
 itens = [item1, item2]
+item_coletado = []
 
 # Loop principal do jogo
 while True:
@@ -39,7 +40,7 @@ while True:
             pygame.quit()
             exit()
 
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_SPACE and player.no_chao:
+        if (entrada.type == pygame.KEYDOWN) and (entrada.key == pygame.K_SPACE) and player.no_chao:
             player.pulo()
         
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and player.no_chao and not player.invertido:
@@ -59,7 +60,12 @@ while True:
         for item in itens:
             item.desenhar(tela)
             item.checar_colisao(player.hit_box)
-            item.colocar_no_inventario(tela)
+            item_coletado.append(item.colocar_no_inventario(tela))
+
+        
+        for especiais in item_coletado:
+            if especiais == 'mola':
+                player.mola = True
 
         # Movimentação do personagem
         player.movimento()
