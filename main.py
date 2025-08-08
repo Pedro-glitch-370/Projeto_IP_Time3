@@ -23,8 +23,8 @@ player = jogador() # objeto do jogador
 clock = pygame.time.Clock()
 
 # Itens
-item1 = TipoItem('Zé Invertido parado', 'assets/sprite Zé Pythomba/inverse zé-pythonba stand.png',
-                 (150, 213), 0.66, (700, 50), 0.4)
+item1 = TipoItem('Zé Invertido andando', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
+                 (150, 213), 0.4, (700, 50), 0.4)
 item2 = TipoItem('Zé Invertido andando', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
                  (270, 213), 0.66, (750, 50), 0.4)
 itens = [item1, item2]
