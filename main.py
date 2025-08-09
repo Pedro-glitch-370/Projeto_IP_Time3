@@ -1,10 +1,11 @@
 import pygame
 from sys import exit
 from itens.item import TipoItem
-from personagem.personagem2 import jogador
+from personagem.personagem import jogador
 from niveis.niveis import CriarNivel
 
 pygame.init()
+
 class Parede(pygame.sprite.Sprite):
     '''coloca as paredes em seus devidos locais'''
     def __init__(self,x,y,invertido=0):
@@ -15,6 +16,38 @@ class Parede(pygame.sprite.Sprite):
         else:
             self.image = pygame.image.load('assets/scenario/obstaculo (fase 1).png')
             self.rect = self.image.get_rect(bottomleft = (x,y))
+
+
+class Projétil(pygame.sprite.Sprite):
+    def __init__(self, x, y, direcao):
+        super().__init__()
+        self.image = pygame.transform.rotozoom(
+        pygame.image.load('assets/sprite Zé Pythomba/inverse ze-pythonba walk.png').convert_alpha(),
+        0,
+        0.50
+    )
+        self.rect = self.image.get_rect()
+        self.rect.center = (x, y)
+        # Faz a verificação para saber que lado ele deve atirar
+        if direcao == 'direita':
+            self.velocidade_do_projetil = 10
+        else:
+            self.velocidade_do_projetil = -10
+             
+
+    def update(self):
+        '''Faz a atualização do projetil'''
+        # atualiza o hitbox e por consequencia o sprite do projetil
+        self.rect.x += self.velocidade_do_projetil
+        
+        # faz a bola sumir apartir do momento que enconsta em uma das coordenadas
+        if self.rect.x >= 800:
+            self.kill()
+        if self.rect.x < -50:
+            self.kill()
+
+        
+
 
 # tela do jogo
 tela = pygame.display.set_mode((800, 500))
@@ -33,6 +66,7 @@ primeiro_nivel.add(Parede(235,211))
 primeiro_nivel.add(Parede(507,288,1))
 
 player = jogador() # objeto do jogador
+bola_de_fogo = pygame.sprite.Group()
 clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
 # Itens
@@ -63,9 +97,10 @@ while True:
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and player.no_chao:
             player.inverter_mundo_superior()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j:
-            player.bola_de_fogo()
-
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and player.magia:
+            novo_projetil = Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao)
+            bola_de_fogo.add(novo_projetil)
+            
     if executando:
 
         # Cenário
@@ -92,6 +127,8 @@ while True:
 
         # Renderiza o personagem
         player.update()
+        bola_de_fogo.draw(tela)
+        bola_de_fogo.update()
 
         # printa o personagem na tela
         if not player.invertido:

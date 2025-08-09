@@ -56,7 +56,7 @@ class jogador:
         self.no_chao = True
         self.invertido = False
         self.mola = False
-        self.magia = True
+        self.magia = False
 
     def animacao(self):
         '''Faz toda a animação do sprite do ze quando ele esté parado'''
@@ -108,24 +108,12 @@ class jogador:
             self.hit_box.top = 288
             self.no_chao = True
             self.velocidade_vertical = 0
-        
-    def bola_de_fogo(self):
-        self.bola_de_fogo_temporia = pygame.image.load('assets/sprite Zé Pythomba/inverse ze-pythonba walk.png')
-        if self.magia:
-            self.bola = self.bola_de_fogo_temporia.get_rect(bottomleft=(50, 213))
-
-
-
-
-
-            
 
     def update(self):
         '''Junta tudo em uma só implementação, faz as atualizações das sprites dele andando, parado e atualiza a gravidade e o lançamento da bola de fogo'''
         self.movimento() 
         self.gravidade()
         self.animacao()
-        self.bola_de_fogo()
         
         # fazer o update dos estados baseado na direção e botões apertados
         keys = pygame.key.get_pressed()
