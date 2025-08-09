@@ -41,9 +41,9 @@ clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
 # Itens
 item1 = TipoItem('mola', 'assets/colecionaveis/mola (pulo).png',
-                 (150, 213), 0.66, (700, 50), 0.4)
-item2 = TipoItem('grimorio', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
-                 (270, 213), 0.66, (750, 50), 0.4)
+                 (150, 213), 0.65, (690, 53), 0.55)
+item2 = TipoItem('grimorio', 'assets/colecionaveis/grimorio (tiro).png',
+                 (270, 213), 0.95, (740, 50), 0.7)
 itens = [item1, item2]
 item_coletado = []
 
