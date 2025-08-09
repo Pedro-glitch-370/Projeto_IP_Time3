@@ -3,6 +3,7 @@ from sys import exit
 from itens.item import TipoItem
 from personagem.personagem import jogador
 from niveis.niveis import CriarNivel
+from personagem.projetil import Projétil
 
 pygame.init()
 
@@ -16,38 +17,6 @@ class Parede(pygame.sprite.Sprite):
         else:
             self.image = pygame.image.load('assets/scenario/obstaculo (fase 1).png')
             self.rect = self.image.get_rect(bottomleft = (x,y))
-
-
-class Projétil(pygame.sprite.Sprite):
-    def __init__(self, x, y, direcao):
-        super().__init__()
-        self.image = pygame.transform.rotozoom(
-        pygame.image.load('assets/sprite Zé Pythomba/inverse ze-pythonba walk.png').convert_alpha(),
-        0,
-        0.50
-    )
-        self.rect = self.image.get_rect()
-        self.rect.center = (x, y)
-        # Faz a verificação para saber que lado ele deve atirar
-        if direcao == 'direita':
-            self.velocidade_do_projetil = 10
-        else:
-            self.velocidade_do_projetil = -10
-             
-
-    def update(self):
-        '''Faz a atualização do projetil'''
-        # atualiza o hitbox e por consequencia o sprite do projetil
-        self.rect.x += self.velocidade_do_projetil
-        
-        # faz a bola sumir apartir do momento que enconsta em uma das coordenadas
-        if self.rect.x >= 800:
-            self.kill()
-        if self.rect.x < -50:
-            self.kill()
-
-        
-
 
 # tela do jogo
 tela = pygame.display.set_mode((800, 500))
