@@ -34,17 +34,20 @@ primeiro_nivel = pygame.sprite.Group()
 primeiro_nivel.add(Parede(235,211))
 primeiro_nivel.add(Parede(507,288,1))
 
+# jogador
 player = jogador() # objeto do jogador
-bola_de_fogo = pygame.sprite.Group()
+bola_de_fogo = pygame.sprite.Group() # objeto das "bolas de fogo"
 clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
 # Itens
-item1 = TipoItem('mola', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
+item1 = TipoItem('mola', 'assets/colecionaveis/mola (pulo).png',
                  (150, 213), 0.66, (700, 50), 0.4)
 item2 = TipoItem('grimorio', 'assets/sprite Zé Pythomba/inverse ze-pythonba walk.png',
                  (270, 213), 0.66, (750, 50), 0.4)
 itens = [item1, item2]
 item_coletado = []
+
+# ====================================================================================================== #
 
 # Loop principal do jogo
 while True:
@@ -67,9 +70,10 @@ while True:
             player.inverter_mundo_superior()
         
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and player.magia:
-            novo_projetil = Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao)
-            bola_de_fogo.add(novo_projetil)
-            
+            bola_de_fogo.add(Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao))
+
+# ======================================================================================================== #
+    
     if executando:
 
         # Cenário

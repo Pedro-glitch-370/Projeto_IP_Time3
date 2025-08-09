@@ -9,14 +9,13 @@ class Projétil(pygame.sprite.Sprite):
         0.50
     )
         self.rect = self.image.get_rect()
-        self.rect.center = (x, y)
+        self.rect.center = (x, y) # carrega o hitbox do 
         # Faz a verificação para saber que lado ele deve atirar
         if direcao == 'direita':
             self.velocidade_do_projetil = 10
         else:
             self.velocidade_do_projetil = -10
              
-
     def update(self):
         '''Faz a atualização do projetil'''
         # atualiza o hitbox e por consequencia o sprite do projetil
