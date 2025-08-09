@@ -1,14 +1,13 @@
 import pygame
 
 def escala(imagem, angulo, escala):
-    '''escala as imagens para um tamanho ideal'''
+    '''Escala as imagens para um tamanho ideal'''
     imagem = pygame.image.load(imagem)
     escalado = pygame.transform.rotozoom(imagem.convert_alpha(), angulo, escala)
     return escalado
 
-
 def movimento_de_ze(sprite):
-    '''implementa os movimenos de zé'''
+    '''Implementa os movimenos de zé'''
     andando_para_direita = pygame.transform.rotozoom(
         pygame.image.load(sprite).convert_alpha(),
         0,
@@ -17,7 +16,6 @@ def movimento_de_ze(sprite):
 
     andando_para_esquerda = pygame.transform.flip(andando_para_direita, True, False)
     return andando_para_esquerda, andando_para_direita
-
 
 def ze_animado(caminho):
     ''''''
@@ -58,6 +56,7 @@ class jogador:
         self.no_chao = True
         self.invertido = False
         self.mola = False
+        self.magia = True
 
     def animacao(self):
         '''Faz toda a animação do sprite do ze quando ele esté parado'''
@@ -84,7 +83,7 @@ class jogador:
 
     def pulo(self):
         '''pula'''
-        if self.mola:
+        if self.mola and self.no_chao:
             if not self.invertido:
                 self.velocidade_vertical = -13
                 self.no_chao = False
@@ -109,14 +108,20 @@ class jogador:
             self.hit_box.top = 288
             self.no_chao = True
             self.velocidade_vertical = 0
+        
+    def bola_de_fogo(self):
+        self.bola_de_fogo_temporia = pygame.image.load('assets/sprite Zé Pythomba/inverse ze-pythonba walk.png')
+        if self.magia:
+            self.bola = self.bola_de_fogo_temporia.get_rect(bottomleft=(50, 213))
 
     def update(self):
-        '''Junta tudo em uma só implementação, faz as atualizações das sprites dele andando, parado e atualiza a gravidade'''
+        '''Junta tudo em uma só implementação, faz as atualizações das sprites dele andando, parado e atualiza a gravidade e o lançamento da bola de fogo'''
         self.movimento() 
         self.gravidade()
         self.animacao()
+        self.bola_de_fogo()
         
-        # Update sprite based on state
+        # fazer o update dos estados baseado na direção e botões apertados
         keys = pygame.key.get_pressed()
         if keys[pygame.K_d] or keys[pygame.K_a]:
             if self.direcao == 'esquerda':
@@ -128,6 +133,12 @@ class jogador:
                 self.ze = self.parado_para_direita
             else:
                 self.ze = self.parado_para_esquerda
+
+        # limite de tela do personagem
+        if self.hit_box.right > 800:
+            self.hit_box.right = 800
+        if self.hit_box.left < 0:
+            self.hit_box.left = 0
         
     def inverter_mundo_superior(self):
         '''inverte o mundo para o normal'''
