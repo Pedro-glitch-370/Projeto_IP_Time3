@@ -114,6 +114,12 @@ class jogador:
         if self.magia:
             self.bola = self.bola_de_fogo_temporia.get_rect(bottomleft=(50, 213))
 
+
+
+
+
+            
+
     def update(self):
         '''Junta tudo em uma só implementação, faz as atualizações das sprites dele andando, parado e atualiza a gravidade e o lançamento da bola de fogo'''
         self.movimento() 
