@@ -120,8 +120,8 @@ class jogador:
         self.animacao()
         
         # fazer o update dos estados baseado na direção e botões apertados
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_d] or keys[pygame.K_a]:
+        tecla = pygame.key.get_pressed()
+        if tecla[pygame.K_d] or tecla[pygame.K_a]:
             if self.direcao == 'esquerda':
                 self.ze = self.andando_para_esquerda
             else:

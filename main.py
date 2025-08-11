@@ -41,7 +41,7 @@ clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
 # Itens
 item1 = TipoItem('mola', 'assets/colecionaveis/mola (pulo).png',
-                 (150, 213), 0.65, (690, 53), 0.55)
+                 (320, 355), 0.65, (690, 53), 0.55)
 item2 = TipoItem('grimorio', 'assets/colecionaveis/grimorio (tiro).png',
                  (270, 213), 0.95, (740, 50), 0.7)
 itens = [item1, item2]
@@ -69,8 +69,8 @@ while True:
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and player.no_chao:
             player.inverter_mundo_superior()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and player.magia:
-            bola_de_fogo.add(Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao))
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and (player.magia and len(bola_de_fogo) < 3):
+            bola_de_fogo.add(Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao, player.invertido))
 
 # ======================================================================================================== #
     
@@ -98,6 +98,7 @@ while True:
         # Movimentação do personagem
         player.movimento()
 
+        # faz a detecção do personagem com uma parede
         for parede in primeiro_nivel:
             if player.hit_box.colliderect(parede.rect):
                 if player.vel_x > 0:
