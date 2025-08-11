@@ -98,6 +98,13 @@ while True:
         # Movimentação do personagem
         player.movimento()
 
+        for parede in primeiro_nivel:
+            if player.hit_box.colliderect(parede.rect):
+                if player.vel_x > 0:
+                    player.hit_box.right = parede.rect.left
+                elif player.vel_x < 0:
+                    player.hit_box.left = parede.rect.right
+
         # Renderiza o personagem
         player.update()
         bola_de_fogo.draw(tela)
