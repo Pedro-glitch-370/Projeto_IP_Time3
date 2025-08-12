@@ -1,6 +1,7 @@
 🎮 Projeto de Introdução à Programação – Jogo com Pygame
 
-Este é um projeto desenvolvido para a disciplina de Introdução à Programação. O objetivo principal é aplicar os conceitos aprendidos ao longo do curso por meio da criação de um jogo simples utilizando a biblioteca Pygame, uma biblioteca popular de Python para desenvolvimento de jogos 2D.
+Este é um projeto desenvolvido para a disciplina de Introdução à Programação da UFPE. O objetivo principal é aplicar os conceitos aprendidos ao longo do curso por meio da criação de um jogo simples utilizando a biblioteca Pygame, uma biblioteca popular de Python para desenvolvimento de jogos 2D.
+
 📌 Objetivos do Projeto
 
     Praticar a lógica de programação em Python
@@ -17,28 +18,28 @@ Este é um projeto desenvolvido para a disciplina de Introdução à Programaç�
 Certifique-se de ter o Python 3 instalado em seu sistema.
 Instale a biblioteca Pygame:
 
-pip install pygame
+    pip install pygame
 
  Clone o repositório:
 
-git clone https://github.com/Pedro-glitch-370/Projeto_IP_Time3 cd Projeto_IP_Time3
+    git clone https://github.com/Pedro-glitch-370/Projeto_IP_Time3.git
 
 Execute o jogo:
 
-python main.py
+    python main.py
 
 🎮 Sobre o Jogo
 
-Um jogo de plataforma e puzzle onde você controla um belo estudante da UFPE. Seu nome? Zé Pytomba. Ele estava descansando em um pé de pitomba e, infelizmente, acabou se engasgando com sua fruta favorita (ironia do destino, talvez?). Mas o incrível professor Pedro, perito em saúde e computação, fez uma máquina para ajudar nosso Zé Pytomba a voltar à vida.
+Um jogo de plataforma e puzzle onde você controla um belo estudante da UFPE. Seu nome? Zé Pythomba. Ele estava descansando em um pé de pitomba e, infelizmente, acabou se engasgando com sua fruta favorita (ironia do destino, talvez?). Mas o incrível professor Pedro, perito em saúde e computação, fez uma máquina para ajudar nosso Zé Pytomba a voltar à vida.
 Porém, algo deu errado e isso fez Zé Pytomba voltar apenas como espírito. Então, por favor, ajude Zé Pytomba a recuperar todas as peças necessárias para a máquina voltar a funcionar.
 
 O jogo possui:
 
-Tela inicial com menu
+Intro com narrativa em quadros
 
 Controles via teclado
 
-Fases ou desafios
+Fases e desafios
 
 Sons e efeitos visuais simples
 
