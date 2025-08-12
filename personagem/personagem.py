@@ -50,7 +50,6 @@ class jogador:
         self.hit_box = self.ze.get_rect(bottomleft=(50, 213))
         
         # variaveis de controle do ze
-        self.vel_x = 0
         self.direcao = 'direita'
         self.velocidade_vertical = 0
         self.gravidade_do_personagem = 1
@@ -75,14 +74,11 @@ class jogador:
     def movimento(self):
         '''Implementa a movimentação do zé (direita e esquerda)'''
         teclas = pygame.key.get_pressed()
-        self.vel_x = 0
         
         if teclas[pygame.K_d]:
-            self.vel_x = 3
             self.hit_box.x += 3
             self.direcao = 'direita'
         elif teclas[pygame.K_a]:
-            self.vel_x = -3
             self.hit_box.x -= 3
             self.direcao = 'esquerda'
 
