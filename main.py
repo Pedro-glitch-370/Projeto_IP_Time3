@@ -79,12 +79,15 @@ while True:
     
     if executando:
         
+        # area que printa as frases
         tecla = pygame.key.get_pressed()
         fase.primeira_fase(tela, player)
         if tecla[pygame.K_r]:
             reset_game()
         if fase.final_da_fase:
             fase.segunda_fase(tela, player)
+
+
 
         # printa na tela e verifica a coleta de itens
         for item in itens:

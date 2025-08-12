@@ -2,6 +2,7 @@ import pygame
 
 paredes = pygame.sprite.Group()
 portais = pygame.sprite.Group()
+totens = pygame.sprite.Group()
 
 def colisao(player, paredes, portais):
     '''Faz a detecção de colisão com algo'''
@@ -20,7 +21,7 @@ def colisao(player, paredes, portais):
             player.esta_em_um_portal = 2
         else:
             if player.esta_em_um_portal > 0:
-                player.esta_em_um_portal -= 0.3
+                player.esta_em_um_portal -= 0.2
 
 class CriarNivel:
     def __init__(self, imagem):
@@ -30,6 +31,18 @@ class CriarNivel:
         self.ret = self.imagem.get_rect(**posicao)
 
         return self.ret
+
+class totem(pygame.sprite.Sprite):
+    def __init__(self,x,y):
+        super().__init__()
+
+        self.image = pygame.transform.rotozoom(
+        pygame.image.load('assets/scenario/totem fechado.png').convert_alpha(),
+        0,
+        1.2
+        )
+        self.rect = self.image.get_rect(bottomleft = (x,y))
+
 
 class Portal(pygame.sprite.Sprite):
     '''coloca as paredes em seus devidos locais'''
@@ -94,10 +107,15 @@ class nivel:
             portais.add(Portal(140,288, 1))
             portais.add(Portal(410,211))
             portais.add(Portal(410,288, 1))
+        
+        if len(totens) < 1:
+
+            totens.add(totem(670, 212))
 
         # coloca os portais e paredes na tela
         paredes.draw(tela)
         portais.draw(tela)
+        totens.draw(tela)
 
         # verifica a colisão do personagem com algo
         colisao(player, paredes, portais)

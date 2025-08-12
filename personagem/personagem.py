@@ -53,7 +53,7 @@ class jogador:
         self.direcao = 'direita'
         self.velocidade_vertical = 0
         self.gravidade_do_personagem = 1
-        self.esta_em_um_portal = 0
+        self.esta_em_um_portal = False
         self.no_chao = True
         self.invertido = False
         self.mola = False
@@ -115,7 +115,7 @@ class jogador:
         self.movimento() 
         self.gravidade()
         self.animacao()
-        
+
         # fazer o update dos estados baseado na direção e botões apertados
         tecla = pygame.key.get_pressed()
         if tecla[pygame.K_d] or tecla[pygame.K_a]:
