@@ -1,7 +1,22 @@
 import pygame
 
-primeiro_nivel = pygame.sprite.Group()
+paredes = pygame.sprite.Group()
 portais = pygame.sprite.Group()
+
+def colisao(player, parede, portais):
+    for parede in paredes:
+        if player.hit_box.colliderect(parede.rect):
+            if player.vel_x > 0:
+                player.hit_box.right = parede.rect.left
+            elif player.vel_x < 0:
+                player.hit_box.left = parede.rect.right
+        
+    # faz a detecção do perosnagem com os portais
+    for portal in portais:
+        if player.hit_box.colliderect(portal.rect):
+            player.esta_em_um_portal = True
+        else:
+            player.esta_em_um_portal = False
 
 class CriarNivel:
     def __init__(self, imagem):
@@ -11,7 +26,7 @@ class CriarNivel:
         self.ret = self.imagem.get_rect(**posicao)
 
         return self.ret
-    
+
 class Portal(pygame.sprite.Sprite):
     '''coloca as paredes em seus devidos locais'''
     def __init__(self,x,y,invertido=0):
@@ -54,35 +69,28 @@ class nivel:
         tela.blit(self.plataforma_normal_sup.imagem, self.plataforma_normal_ret)
         tela.blit(self.plataforma_invertida_sup.imagem, self.plataforma_invertida_ret)
 
-        # sprite das paredes da primeira fase
-        if len(primeiro_nivel) < 2:
-            primeiro_nivel.add(Parede(235,211))
-            primeiro_nivel.add(Parede(507,288,1))
+        if len(paredes) < 1 : # limita a quantidade de portais colocados (pra ele não adicionar infinitas vezes os portais nos mesmos cantos)
 
-        if len(portais) < 4:
+            paredes.add(Parede(235,211))
+            paredes.add(Parede(507,288,1))
 
-            # primeiro portais conectados
+        if len(portais) < 1: # limita a quantidade de portais colocados (pra ele não adicionar infinitas vezes os portais nos mesmos cantos)
+
+            # cria os sprites dos primeiros portais conectados
             portais.add(Portal(20,311))
             portais.add(Portal(20,188, 1))
 
-            # segundo portais conectados
-            portais.add(Portal(300,311))
-            portais.add(Portal(300,188, 1))
+            # cria os sprites dos primeiros portais conectados
+            # esses portais tão dando ploblema, como resolver não sei exatamente mas ta ai
+            # portais.add(Portal(300,311)) 
+            # portais.add(Portal(300,188, 1))
 
-        primeiro_nivel.draw(tela)
+        # coloca os portais e paredes na tela
+        paredes.draw(tela)
         portais.draw(tela)
 
-        # faz a detecção do personagem com uma parede
-        for parede in primeiro_nivel:
-            if player.hit_box.colliderect(parede.rect):
-                if player.vel_x > 0:
-                    player.hit_box.right = parede.rect.left
-                elif player.vel_x < 0:
-                    player.hit_box.left = parede.rect.right
-        
-        for portal in portais:
-            if player.hit_box.colliderect(portal.rect):
-                player.pode_inverter = True
+        # verifica a colisão do personagem com algo
+        colisao(player, paredes, portais)
 
     def segunda_fase(self, tela, player):
         pass

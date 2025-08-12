@@ -25,7 +25,7 @@ item1 = TipoItem('mola', 'assets/colecionaveis/mola (pulo).png',
 item2 = TipoItem('grimorio', 'assets/colecionaveis/grimorio (tiro).png',
                  (270, 213), 0.95, (740, 50), 0.7)
 item3 = TipoItem('engranagem_final', 'assets/colecionaveis/grimorio (tiro).png',
-                 (270, 500), 0.95, (640, 50), 0.7)
+                 (650, 213), 0.95, (640, 50), 0.7)
 itens = [item1, item2, item3]
 item_coletado = []
 
@@ -45,10 +45,10 @@ while True:
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_SPACE:
             player.pulo()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and player.no_chao:
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and (player.no_chao and player.esta_em_um_portal):
             player.inverter_mundo_inferior()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and player.no_chao:
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and (player.no_chao and player.esta_em_um_portal):
             player.inverter_mundo_superior()
         
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and (player.magia and len(bola_de_fogo) < 3):
