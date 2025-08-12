@@ -3,7 +3,8 @@ import pygame
 paredes = pygame.sprite.Group()
 portais = pygame.sprite.Group()
 
-def colisao(player, parede, portais):
+def colisao(player, paredes, portais):
+    '''Faz a detecção de colisão com algo'''
     for parede in paredes:
         if player.hit_box.colliderect(parede.rect):
             if player.vel_x > 0:
@@ -18,7 +19,6 @@ def colisao(player, parede, portais):
         else:
             if player.esta_em_um_portal > 0:
                 player.esta_em_um_portal -= 0.3
-
 
 
 class CriarNivel:
@@ -63,6 +63,7 @@ class nivel:
         self.plataforma_normal_ret = self.plataforma_normal_sup.criar_retangulo({'bottomleft':(0,250)})
         self.plataforma_invertida_sup = CriarNivel(pygame.image.load('assets/scenario/chao mundo invertido.png'))
         self.plataforma_invertida_ret = self.plataforma_invertida_sup.criar_retangulo({'topleft':(0, 250)})
+        self.final_da_fase = False
 
     def primeira_fase(self, tela, player):
         '''primeira fase em sí'''
@@ -93,6 +94,11 @@ class nivel:
 
         # verifica a colisão do personagem com algo
         colisao(player, paredes, portais)
+
+        #verificação do final da fase
+        teclas = pygame.key.get_pressed()
+        if player.hit_box == (range(700, 750), range(288, 200)) and teclas[pygame.k_]:
+            self.final_da_fase = True
 
     def segunda_fase(self, tela, player):
         pass

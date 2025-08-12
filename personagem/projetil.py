@@ -9,7 +9,7 @@ class Projétil(pygame.sprite.Sprite):
             self.image = pygame.transform.rotozoom(
             pygame.image.load('assets/ataques/ataque ze normal.png').convert_alpha(),
             0,
-            1
+            1.2
         )
             
         # carrega a imagem do ataque do mundo invertido se ele tiver invertido
@@ -17,7 +17,7 @@ class Projétil(pygame.sprite.Sprite):
             self.image = pygame.transform.rotozoom(
             pygame.image.load('assets/ataques/ataque ze invertido.png').convert_alpha(),
             0,
-            1
+            1.2
         )
             
         # se a direção do personagem for esquerda ele flipa a imagem para esquerda

@@ -34,7 +34,6 @@ item_coletado = []
 # Loop principal do jogo
 while True:
 
-    teclas = pygame.key.get_pressed()
     executando = True
     for entrada in pygame.event.get():
         if entrada.type == pygame.QUIT:
@@ -42,16 +41,17 @@ while True:
             exit()
 
         # verifica entradas no teclado com suas condições especificas
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_SPACE:
+        teclas = pygame.key.get_pressed()
+        if teclas[pygame.K_SPACE]:
             player.pulo()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and (player.no_chao and player.esta_em_um_portal >= 1):
+        if teclas[pygame.K_s] and (player.no_chao and player.esta_em_um_portal >= 1):
             player.inverter_mundo_inferior()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and (player.no_chao and player.esta_em_um_portal >= 1):
+        if teclas[pygame.K_w] and (player.no_chao and player.esta_em_um_portal >= 1):
             player.inverter_mundo_superior()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and (player.magia and len(bola_de_fogo) < 3):
+        if teclas[pygame.K_j] and (player.magia and len(bola_de_fogo) < 3):
             bola_de_fogo.add(Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao, player.invertido))
 
 # ======================================================================================================== #
@@ -59,6 +59,8 @@ while True:
     if executando:
 
         fase.primeira_fase(tela, player)
+        if fase.final_da_fase:
+            fase.segunda_fase(tela, player)
 
         # printa na tela e verifica a coleta de itens
         for item in itens:
