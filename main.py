@@ -45,10 +45,10 @@ while True:
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_SPACE:
             player.pulo()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and (player.no_chao and player.esta_em_um_portal):
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and (player.no_chao and player.esta_em_um_portal >= 1):
             player.inverter_mundo_inferior()
         
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and (player.no_chao and player.esta_em_um_portal):
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and (player.no_chao and player.esta_em_um_portal >= 1):
             player.inverter_mundo_superior()
         
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and (player.magia and len(bola_de_fogo) < 3):

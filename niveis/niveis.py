@@ -14,7 +14,11 @@ def colisao(player, parede, portais):
     # faz a detecção do perosnagem com os portais
     for portal in portais:
         if player.hit_box.colliderect(portal.rect):
-            player.esta_em_um_portal = True
+            player.esta_em_um_portal = 2
+        else:
+            if player.esta_em_um_portal > 0:
+                player.esta_em_um_portal -= 0.3
+
 
 
 class CriarNivel:
@@ -80,8 +84,8 @@ class nivel:
             portais.add(Portal(100,288, 1))
 
             # cria os sprites dos primeiros portais conectados
-            portais.add(Portal(400,211))
-            portais.add(Portal(400,288, 1))
+            portais.add(Portal(360,211))
+            portais.add(Portal(360,288, 1))
 
         # coloca os portais e paredes na tela
         paredes.draw(tela)
