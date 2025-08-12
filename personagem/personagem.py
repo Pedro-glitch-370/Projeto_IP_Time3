@@ -142,26 +142,28 @@ class jogador:
     def inverter_mundo_superior(self):
         '''inverte o mundo para o normal'''
 
-        # sprites de animação quando parado para a direita
-        self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes do ze normal')
+        if self.esta_em_um_portal:
+            # sprites de animação quando parado para a direita
+            self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes do ze normal')
 
-        # prites de animação quando andando para a direita
-        self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/ze-pythonba walk.png')
+            # prites de animação quando andando para a direita
+            self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/ze-pythonba walk.png')
 
-        self.invertido = False
-        self.gravidade_do_personagem = 1
-        self.esta_em_um_portal = False
+            self.invertido = False
+            self.gravidade_do_personagem = 1
+            self.esta_em_um_portal = False
 
 
     def inverter_mundo_inferior(self):
         '''inverte o mundo para o invertido'''
 
-        # sprites de animação quando parado para a direita
-        self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes ze invertido')
+        if self.esta_em_um_portal:
+            # sprites de animação quando parado para a direita
+            self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes ze invertido')
 
-        # prites de animação quando andando para a direita
-        self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/inverse ze-pythonba walk.png')
+            # prites de animação quando andando para a direita
+            self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/inverse ze-pythonba walk.png')
 
-        self.invertido = True
-        self.gravidade_do_personagem = -1
-        self.esta_em_um_portal = False
+            self.invertido = True
+            self.gravidade_do_personagem = -1
+            self.esta_em_um_portal = False

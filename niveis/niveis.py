@@ -15,8 +15,7 @@ def colisao(player, parede, portais):
     for portal in portais:
         if player.hit_box.colliderect(portal.rect):
             player.esta_em_um_portal = True
-        else:
-            player.esta_em_um_portal = False
+
 
 class CriarNivel:
     def __init__(self, imagem):
@@ -32,11 +31,11 @@ class Portal(pygame.sprite.Sprite):
     def __init__(self,x,y,invertido=0):
         super().__init__()
         if invertido:
-            self.image = pygame.image.load('assets/scenario/portal normal.png')
-            self.image = pygame.transform.flip(self.image, False, True)
+            self.image = pygame.image.load('assets/scenario/portal invertido.png')
+            self.image = pygame.transform.flip(self.image, True, False)
             self.rect = self.image.get_rect(topleft = (x,y))
         else:
-            self.image = pygame.image.load('assets/scenario/portal invertido.png')
+            self.image = pygame.image.load('assets/scenario/portal normal.png')
             self.rect = self.image.get_rect(bottomleft = (x,y))
 
 class Parede(pygame.sprite.Sprite):
@@ -77,13 +76,12 @@ class nivel:
         if len(portais) < 1: # limita a quantidade de portais colocados (pra ele não adicionar infinitas vezes os portais nos mesmos cantos)
 
             # cria os sprites dos primeiros portais conectados
-            portais.add(Portal(20,311))
-            portais.add(Portal(20,188, 1))
+            portais.add(Portal(100,211))
+            portais.add(Portal(100,288, 1))
 
             # cria os sprites dos primeiros portais conectados
-            # esses portais tão dando ploblema, como resolver não sei exatamente mas ta ai
-            # portais.add(Portal(300,311)) 
-            # portais.add(Portal(300,188, 1))
+            portais.add(Portal(400,211))
+            portais.add(Portal(400,288, 1))
 
         # coloca os portais e paredes na tela
         paredes.draw(tela)
