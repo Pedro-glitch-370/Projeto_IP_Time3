@@ -1,14 +1,21 @@
 import pygame
 
 class totem(pygame.sprite.Sprite):
-    def __init__(self,x,y):
+    def __init__(self,x,y,qual=1):
         super().__init__()
 
-        self.image = pygame.transform.rotozoom(
-        pygame.image.load('assets/scenario/totem fechado.png').convert_alpha(),
-        0,
-        1.2
-        )
+        if qual == 1:
+            self.image = pygame.transform.rotozoom(
+            pygame.image.load('assets/scenario/totem fechado.png').convert_alpha(),
+            0,
+            1.2
+            )
+        if qual == 2:
+            self.image = pygame.transform.rotozoom(
+                pygame.image.load('assets/scenario/totem.png').convert_alpha(),
+                0,
+                1.2
+                )
         self.rect = self.image.get_rect(bottomleft = (x,y))
 
 class Portal(pygame.sprite.Sprite):

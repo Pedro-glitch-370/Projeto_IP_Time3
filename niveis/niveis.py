@@ -51,8 +51,13 @@ class nivel:
             self.primeira_fase(tela, player)
         elif self.fase_atual == 2:
             self.segunda_fase(tela, player)
-        # Adicione mais elifs para outras fases
+        elif self.fase_atual == 3:
+            self.terceira_fase(tela, player)
 
+
+
+
+    # costrução das fases
     def primeira_fase(self, tela, player):
         '''primeira fase em sí'''
 
@@ -63,16 +68,17 @@ class nivel:
 
         if len(paredes) == 0 : # limita a quantidade de portais colocados (pra ele não adicionar infinitas vezes os portais nos mesmos cantos)
 
+            
             paredes.add(Parede(235,211))
             paredes.add(Parede(507,288,1))
 
-        if len(portais) == 0: # limita a quantidade de portais colocados (pra ele não adicionar infinitas vezes os portais nos mesmos cantos)
+        if len(portais) == 0:
 
             # cria os sprites dos primeiros portais conectados
             portais.add(Portal(140,211))
-            portais.add(Portal(140,288, 1))
+            portais.add(Portal(140,288,1))
             portais.add(Portal(410,211))
-            portais.add(Portal(410,288, 1))
+            portais.add(Portal(410,288,1))
         
         if len(totens) == 0:
 
@@ -114,14 +120,20 @@ class nivel:
             plataformas.add(chao(180,166))
             plataformas.add(chao(50,140))
 
-            plataformas.add(chao(150,360))
-            plataformas.add(chao(210,360))
-            plataformas.add(chao(600,400))
+            plataformas.add(chao(190,360))
+            plataformas.add(chao(250,360))
+            plataformas.add(chao(550,360))
+            plataformas.add(chao(600,360))
+            plataformas.add(chao(660,360))
 
         if len(portais) == 0:
 
-            portais.add(Portal(50, 120))
-            portais.add(Portal(600,400, 1))
+            portais.add(Portal(50,120))
+            portais.add(Portal(660,360,1))
+        
+        if len(totens) == 0:
+
+            totens.add(totem(400,211,2))
 
         # Desenha os sprites da fase 2
         paredes.draw(tela)
@@ -140,13 +152,15 @@ class nivel:
 
         # Lógica de colisão para a fase 2
         self.ta_no_totem = colisao(player, paredes, portais, totens, plataformas)
-
         if self.ta_no_totem:
             self.final_da_fase = True
 
     def terceira_fase(self, tela, player):
         '''logica terceira fase'''
 
+        tela.blit(self.tela_sup, (0, 0))
+        tela.blit(self.plataforma_normal_sup, self.plataforma_normal_ret)
+        tela.blit(self.plataforma_invertida_sup, self.plataforma_invertida_ret)
         self.mola.colocar_no_inventario(tela)
         self.grimorio.colocar_no_inventario(tela)
 
