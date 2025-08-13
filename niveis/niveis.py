@@ -21,7 +21,7 @@ def colisao(player, paredes, portais):
             player.esta_em_um_portal = 2
         else:
             if player.esta_em_um_portal > 0:
-                player.esta_em_um_portal -= 0.2
+                player.esta_em_um_portal -= 0.6
 
 class CriarNivel:
     def __init__(self, imagem):
