@@ -12,10 +12,10 @@ class totem(pygame.sprite.Sprite):
             )
         if qual == 2:
             self.image = pygame.transform.rotozoom(
-                pygame.image.load('assets/scenario/totem.png').convert_alpha(),
-                0,
-                1.2
-                )
+            pygame.image.load('assets/scenario/totem.png').convert_alpha(),
+            0,
+            1.2
+            )
             
         self.rect = self.image.get_rect(bottomleft = (x,y))
 
@@ -60,3 +60,24 @@ class chao(pygame.sprite.Sprite):
         0.4
         )
         self.rect = self.image.get_rect(bottomleft = (x,y))
+
+
+class Serra(pygame.sprite.Sprite):
+    def __init__(self,x,y):
+        super().__init__()
+
+        self.image = pygame.transform.rotozoom(
+        pygame.image.load('assets/scenario/serras/serra1.png').convert_alpha(),
+        180,
+        1
+        )
+        self.rect = self.image.get_rect(bottomleft = (x,y))
+
+def serra_animada():
+
+    sprites_da_serra = [pygame.image.load(f'assets/scenario/serras/serra{i}.png') for i in range(1, 6)]
+    sprite_atual = 0
+    sprite_atual += 0.07 # velocidade de 'troca'
+    if sprite_atual >= len(sprites_da_serra): # troca as animações da direita 
+        sprite_atual = 0
+    return sprites_da_serra[int(sprite_atual)]

@@ -56,7 +56,6 @@ while True:
             fase.reset_e_avanca_fase()
             player.reset_do_player()
 
-
         # Personagem da tela
         player.movimento() # Movimentação do personagem
         player.update() # Renderiza o personagem

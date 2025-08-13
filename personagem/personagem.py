@@ -1,9 +1,6 @@
 import pygame
 from personagem.uteis_do_persoangem import *
 
-
-
-
 class jogador:
     def __init__(self):
         super().__init__()
@@ -139,6 +136,7 @@ class jogador:
         self.hit_box = self.ze.get_rect(bottomleft=(50, 213))
         
         self.direcao = 'direita'
+        self.velocidade_vertical = 0
         self.gravidade_do_personagem = 1
         self.esta_em_um_portal = 0
         self.invertido = False

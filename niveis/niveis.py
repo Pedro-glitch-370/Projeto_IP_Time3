@@ -5,7 +5,12 @@ from niveis.sprites_do_nivel import totem
 from niveis.sprites_do_nivel import chao
 from niveis.sprites_do_nivel import Parede
 from niveis.sprites_do_nivel import Portal
+from niveis.sprites_do_nivel import Serra
+from niveis.sprites_do_nivel import serra_animada
 
+
+
+serras = pygame.sprite.Group()
 paredes = pygame.sprite.Group()
 portais = pygame.sprite.Group()
 totens = pygame.sprite.Group()
@@ -26,10 +31,11 @@ class nivel:
         self.ta_no_totem = False
         self.final_da_fase = False
         self.final_de_jogo = False
+        
         self.mola = Item('self.mola', 'assets/colecionaveis/mola (pulo).png',
         (295, 350), 0.65, (740, 53), 0.55)
         self.grimorio = Item('grimorio', 'assets/colecionaveis/grimorio (tiro).png',
-        (310, 440), 0.95, (685, 49), 0.7)
+        (570, 440), 0.95, (685, 49), 0.7)
 
     def reset_e_avanca_fase(self):
         # 1. Incrementa a fase atual
@@ -53,10 +59,6 @@ class nivel:
             self.segunda_fase(tela, player)
         elif self.fase_atual == 3:
             self.terceira_fase(tela, player)
-
-
-
-
 
     # costrução das fases
     def primeira_fase(self, tela, player):
@@ -135,24 +137,21 @@ class nivel:
         if len(totens) == 0:
 
             totens.add(totem(400,211,2))
+        
+        if len(serras) == 0:
+
+            serras.add(Serra(355, 333))
+            serras.add(Serra(444, 333))
 
         # Desenha os sprites da fase 2
         paredes.draw(tela)
         portais.draw(tela)
         totens.draw(tela)
         plataformas.draw(tela)
-
-        # coloca o item
-        if self.grimorio.visivel:
-            self.grimorio.desenhar(tela)
-            self.grimorio.checar_colisao(player.hit_box)
-        if self.grimorio.coletado:
-            self.grimorio.colocar_no_inventario(tela)
-            item_coletado.append(self.grimorio)
-            player.magia = True
+        serras.draw(tela)
 
         # Lógica de colisão para a fase 2
-        self.ta_no_totem = colisao(player, paredes, portais, totens, plataformas)
+        self.ta_no_totem = colisao(player, paredes, portais, totens, plataformas, serras)
         if self.ta_no_totem:
             self.final_da_fase = True
 
@@ -165,8 +164,50 @@ class nivel:
         self.mola.colocar_no_inventario(tela)
         self.grimorio.colocar_no_inventario(tela)
 
+        # coloca o item
+        if self.grimorio.visivel:
+            self.grimorio.desenhar(tela)
+            self.grimorio.checar_colisao(player.hit_box)
+        if self.grimorio.coletado:
+            self.grimorio.colocar_no_inventario(tela)
+            item_coletado.append(self.grimorio)
+            player.magia = True
 
-        pass
+        if len(paredes) == 0 :
+
+            paredes.add(Parede(350,211))
+
+        if len(plataformas) == 0:
+            
+            plataformas.add(chao(180,166))
+            plataformas.add(chao(50,140))
+
+            plataformas.add(chao(190,360))
+            plataformas.add(chao(250,360))
+            plataformas.add(chao(550,360))
+            plataformas.add(chao(600,360))
+            plataformas.add(chao(660,360))
+
+        if len(portais) == 0:
+
+            portais.add(Portal(50,120))
+            portais.add(Portal(660,360,True))
+        
+        if len(totens) == 0:
+
+            totens.add(totem(400,211,2))
+        
+        if len(serras) == 0:
+
+            serras.add(Serra(355, 333))
+            serras.add(Serra(444, 333))
+
+        # Desenha os sprites da fase 2
+        paredes.draw(tela)
+        portais.draw(tela)
+        totens.draw(tela)
+        plataformas.draw(tela)
+        serras.draw(tela)
 
         self.ta_no_totem = colisao(player, paredes, portais, totens, plataformas)
         if self.ta_no_totem:

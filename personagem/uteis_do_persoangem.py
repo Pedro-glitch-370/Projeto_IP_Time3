@@ -33,4 +33,5 @@ def ze_animado(caminho):
 
     sprite_atual = 0
     parado_para_esquerda = sprites_esquerda[sprite_atual]
+    
     return parado_para_esquerda, parado_para_direita, sprite_atual, sprites_esquerda, sprites_direita

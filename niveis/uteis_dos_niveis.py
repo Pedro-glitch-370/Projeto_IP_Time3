@@ -1,4 +1,6 @@
-def colisao(player, paredes=[], portais=[], totens=[], plataformas=[]):
+
+
+def colisao(player, paredes = [], portais = [], totens = [], plataformas = [], serras = []):
     '''Faz a detecção de colisão com algo'''
 
     # faz a detecta a colisão com a parede
@@ -40,3 +42,8 @@ def colisao(player, paredes=[], portais=[], totens=[], plataformas=[]):
     for totem in totens:
         if player.hit_box.colliderect(totem.rect):
             return True
+        
+    for serra in serras:
+        if player.hit_box.colliderect(serra.rect):
+            player.reset_do_player()
+
