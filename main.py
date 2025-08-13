@@ -15,39 +15,19 @@ pygame.display.set_caption('As aventuras de Pytomba')
 fase = nivel()
 
 # jogador
-player = jogador() # objeto do jogador
+player = jogador(50, 213) # objeto do jogador
 bola_de_fogo = pygame.sprite.Group() # objeto das "bolas de fogo"
 clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
-# Itens
-item1 = TipoItem('mola', 'assets/colecionaveis/mola (pulo).png',
-                 (320, 355), 0.65, (690, 53), 0.55)
-item2 = TipoItem('grimorio', 'assets/colecionaveis/grimorio (tiro).png',
-                 (270, 213), 0.95, (740, 50), 0.7)
-item3 = TipoItem('engranagem_final', 'assets/colecionaveis/grimorio (tiro).png',
-                 (650, 213), 0.95, (640, 50), 0.7)
-itens = [item1, item2, item3]
-item_coletado = []
-
-# adicionei esse reset temporario
-
-def reset_game():
-    global player, itens, item_coletado, bola_de_fogo
+def reset_fase():
+    global player, bola_de_fogo
     
-    # Reinicia o jogador para o estado inicial
-    player = jogador() 
-    
-    # Reinicia os itens
-    item1 = TipoItem('mola', 'assets/colecionaveis/mola (pulo).png',
-                     (320, 355), 0.65, (690, 53), 0.55)
-    item2 = TipoItem('grimorio', 'assets/colecionaveis/grimorio (tiro).png',
-                     (270, 213), 0.95, (740, 50), 0.7)
-    item3 = TipoItem('engranagem_final', 'assets/colecionaveis/grimorio (tiro).png',
-                     (650, 213), 0.95, (640, 50), 0.7)
-    itens = [item1, item2, item3]
-    
-    # Limpa a lista de itens coletados
-    item_coletado = []
+    player.hit_box.x = 50
+    player.hit_box.y = 213
+    player.velocidade_vertical = 0
+    player.direcao = 'direita'
+    player.invertido = False
+    player.gravidade_do_personagem = 1
     
     # Limpa os projéteis
     bola_de_fogo.empty()
@@ -56,6 +36,10 @@ def reset_game():
 
 # Loop principal do jogo
 while True:
+
+    if fase.final_da_fase:
+        fase.reset_e_avanca_fase()
+        reset_fase()
 
     executando = True
     for entrada in pygame.event.get():
@@ -75,32 +59,16 @@ while True:
 
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and (player.magia and len(bola_de_fogo) < 3):
             bola_de_fogo.add(Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao, player.invertido))
+
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_r:
+            reset_fase()
+
 # ======================================================================================================== #
     
     if executando:
         
         # area que printa as frases
-        tecla = pygame.key.get_pressed()
-        fase.primeira_fase(tela, player)
-        if tecla[pygame.K_r]:
-            reset_game()
-        if fase.final_da_fase:
-            fase.segunda_fase(tela, player)
-
-
-
-        # printa na tela e verifica a coleta de itens
-        for item in itens:
-            item.desenhar(tela)
-            item.checar_colisao(player.hit_box)
-            item_coletado.append(item.colocar_no_inventario(tela))
-
-        # verifica se algum item special foi adiquirido
-        for especiais in item_coletado:
-            if especiais == 'mola':
-                player.mola = True
-            if especiais == 'grimorio':
-                player.magia = True
+        fase.gerenciador_de_fases(tela, player)
 
         # Personagem da tela
         player.movimento() # Movimentação do personagem

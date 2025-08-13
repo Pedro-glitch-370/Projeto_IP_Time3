@@ -25,4 +25,3 @@ class TipoItem:
     def colocar_no_inventario(self, tela):
         if self.coletado:
             tela.blit(self.imagem_item_invent, self.item_invent_ret)
-            return self.nome
