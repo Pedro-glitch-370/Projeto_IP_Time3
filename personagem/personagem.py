@@ -1,6 +1,9 @@
 import pygame
 from personagem.uteis_do_persoangem import *
 
+
+
+
 class jogador:
     def __init__(self):
         super().__init__()
@@ -125,3 +128,17 @@ class jogador:
 
         self.invertido = True
         self.gravidade_do_personagem = -1
+
+    def reset_do_player(self):
+        # reseta todos os sprites, surface e variaveis de controles cruciais
+        self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes do ze normal')
+
+        self.andando_para_esquerda, self.andando_para_direita = movimento_de_ze('assets/sprite Zé Pythomba/ze-pythonba walk.png')
+        
+        self.ze = self.parado_para_direita
+        self.hit_box = self.ze.get_rect(bottomleft=(50, 213))
+        
+        self.direcao = 'direita'
+        self.gravidade_do_personagem = 1
+        self.esta_em_um_portal = 0
+        self.invertido = False

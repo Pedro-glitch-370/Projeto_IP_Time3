@@ -16,11 +16,12 @@ class totem(pygame.sprite.Sprite):
                 0,
                 1.2
                 )
+            
         self.rect = self.image.get_rect(bottomleft = (x,y))
 
 class Portal(pygame.sprite.Sprite):
     '''coloca as paredes em seus devidos locais'''
-    def __init__(self,x,y,invertido=0):
+    def __init__(self,x,y,invertido=False):
         super().__init__()
         if invertido:
             self.image = pygame.transform.rotozoom(
@@ -40,7 +41,7 @@ class Portal(pygame.sprite.Sprite):
 
 class Parede(pygame.sprite.Sprite):
     '''coloca as paredes em seus devidos locais'''
-    def __init__(self,x,y,invertido=0):
+    def __init__(self,x,y,invertido=False):
         super().__init__()
         if invertido:
             self.image = pygame.image.load('assets/scenario/obstaculo invertido (fase 1) (1).png')

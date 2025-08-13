@@ -18,19 +18,6 @@ player = jogador() # objeto do jogador
 bola_de_fogo = pygame.sprite.Group() # objeto das "bolas de fogo"
 clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
-def reset_fase():
-    global player, bola_de_fogo
-    
-    player.hit_box.x = 50
-    player.hit_box.y = 213
-    player.velocidade_vertical = 0
-    player.direcao = 'direita'
-    player.invertido = False
-    player.gravidade_do_personagem = 1
-    
-    # Limpa os projéteis
-    bola_de_fogo.empty()
-
 # ====================================================================================================== #
 
 # Loop principal do jogo
@@ -56,7 +43,8 @@ while True:
             bola_de_fogo.add(Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao, player.invertido))
 
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_r:
-            reset_fase()
+            player.reset_do_player()
+            bola_de_fogo.empty()
 
 # ======================================================================================================== #
     
@@ -66,7 +54,8 @@ while True:
         fase.gerenciador_de_fases(tela, player)
         if fase.final_da_fase:
             fase.reset_e_avanca_fase()
-            reset_fase()
+            player.reset_do_player()
+
 
         # Personagem da tela
         player.movimento() # Movimentação do personagem

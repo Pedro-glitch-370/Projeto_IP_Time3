@@ -57,6 +57,7 @@ class nivel:
 
 
 
+
     # costrução das fases
     def primeira_fase(self, tela, player):
         '''primeira fase em sí'''
@@ -68,17 +69,17 @@ class nivel:
 
         if len(paredes) == 0 : # limita a quantidade de portais colocados (pra ele não adicionar infinitas vezes os portais nos mesmos cantos)
 
-            
+            # adiciona as paredes na tela
             paredes.add(Parede(235,211))
-            paredes.add(Parede(507,288,1))
+            paredes.add(Parede(507,288,True))
 
         if len(portais) == 0:
 
             # cria os sprites dos primeiros portais conectados
             portais.add(Portal(140,211))
-            portais.add(Portal(140,288,1))
+            portais.add(Portal(140,288,True))
             portais.add(Portal(410,211))
-            portais.add(Portal(410,288,1))
+            portais.add(Portal(410,288,True))
         
         if len(totens) == 0:
 
@@ -111,7 +112,7 @@ class nivel:
         tela.blit(self.plataforma_invertida_sup, self.plataforma_invertida_ret)
         self.mola.colocar_no_inventario(tela)
 
-        if len(paredes) == 0 : # limita a quantidade de portais colocados (pra ele não adicionar infinitas vezes os portais nos mesmos cantos)
+        if len(paredes) == 0 :
 
             paredes.add(Parede(350,211))
 
@@ -129,7 +130,7 @@ class nivel:
         if len(portais) == 0:
 
             portais.add(Portal(50,120))
-            portais.add(Portal(660,360,1))
+            portais.add(Portal(660,360,True))
         
         if len(totens) == 0:
 
