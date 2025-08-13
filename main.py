@@ -1,6 +1,5 @@
 import pygame
 from sys import exit
-from itens.item import TipoItem
 from personagem.personagem import jogador
 from personagem.projetil import Projétil
 from niveis.niveis import nivel
@@ -15,7 +14,7 @@ pygame.display.set_caption('As aventuras de Pytomba')
 fase = nivel()
 
 # jogador
-player = jogador(50, 213) # objeto do jogador
+player = jogador() # objeto do jogador
 bola_de_fogo = pygame.sprite.Group() # objeto das "bolas de fogo"
 clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
@@ -36,10 +35,6 @@ def reset_fase():
 
 # Loop principal do jogo
 while True:
-
-    if fase.final_da_fase:
-        fase.reset_e_avanca_fase()
-        reset_fase()
 
     executando = True
     for entrada in pygame.event.get():
@@ -69,6 +64,9 @@ while True:
         
         # area que printa as frases
         fase.gerenciador_de_fases(tela, player)
+        if fase.final_da_fase:
+            fase.reset_e_avanca_fase()
+            reset_fase()
 
         # Personagem da tela
         player.movimento() # Movimentação do personagem

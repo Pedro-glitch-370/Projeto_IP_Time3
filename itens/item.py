@@ -1,6 +1,6 @@
 import pygame
 
-class TipoItem:
+class Item:
     def __init__(self, nome, imagem, posicao, escala, posicao_invent, escala_invent):
         self.nome = nome
         self.nome_imagem = imagem

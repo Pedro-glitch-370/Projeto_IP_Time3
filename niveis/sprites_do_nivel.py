@@ -41,3 +41,14 @@ class Parede(pygame.sprite.Sprite):
         else:
             self.image = pygame.image.load('assets/scenario/obstaculo (fase 1).png')
             self.rect = self.image.get_rect(bottomleft = (x,y))
+
+class chao(pygame.sprite.Sprite):
+    def __init__(self,x,y):
+        super().__init__()
+
+        self.image = pygame.transform.rotozoom(
+        pygame.image.load('assets/scenario/Group 1.png').convert_alpha(),
+        90,
+        0.4
+        )
+        self.rect = self.image.get_rect(bottomleft = (x,y))
