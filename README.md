@@ -1,62 +1,63 @@
-🎮 Projeto de Introdução à Programação – Jogo com Pygame
+🎮 As Aventuras de Zé Pythomba - Projeto de Introdução à Programação – Jogo com Pygame
 
-Este é um projeto desenvolvido para a disciplina de Introdução à Programação da UFPE. O objetivo principal é aplicar os conceitos aprendidos ao longo do curso por meio da criação de um jogo simples utilizando a biblioteca Pygame, uma biblioteca popular de Python para desenvolvimento de jogos 2D.
+Este é um projeto desenvolvido para a disciplina de Introdução à Programação da UFPE. O objetivo principal foi aplicar os conceitos aprendidos ao longo do curso por meio da criação de um jogo simples utilizando a biblioteca Pygame, uma biblioteca popular de Python para desenvolvimento de jogos 2D.
 
-📌 Objetivos do Projeto
+Sobre o Jogo:
+    
+    As Aventuras de Zé Pythomba é um jogo de plataforma e puzzle onde você controla um belo estudante da UFPE.
+    Seu nome? Zé Pythomba. Ele estava descansando em um pé de pitomba e, infelizmente, acabou se engasgando com sua fruta favorita (ironia do destino, talvez?).
+    Mas o incrível professor Pedro Manhãs, perito em saúde e computação, fez uma máquina para ajudar nosso Zé Pytomba a voltar à vida.
+    Porém, algo deu errado e isso fez Zé Pytomba voltar apenas como espírito.
+    Então, por favor, ajude Zé Pytomba a recuperar todas as peças necessárias para a máquina voltar a funcionar.
 
-    Praticar a lógica de programação em Python
-    Entender a estrutura básica de um jogo digital
-    Utilizar a biblioteca Pygame para criar gráficos, controlar eventos e sons
-    Desenvolver um jogo funcional com começo, meio e fim
+Grupo e suas respectivas funções:
 
-🛠 Tecnologias Utilizadas
+    Anderson Cabral Silva Júnior (Introdução e plot do jogo, troca de mundo e áudio)
+    Ezequiel França de Santana (Movimentos e gravidade normal e invertida)
+    Ítalo Oliveira Borges (Colisões e adição de plataformas e paredes)
+    Pedro Henrique Brito Machado (Coleta de itens e seus atributos específicos)
+    Valci Marques Melo (Superfície, hitbox e atributos do personagem)
+    Vinícius Cavalcanti de Freitas (Parte visual do jogo, como sprites, cores e frames)
 
-    Python 3.12.11
-    Pygame (versão recomendada: 3.12.11)
+Tecnologias e ferramentas utilizadas:
 
-🚀 Como Rodar o Projeto
-Certifique-se de ter o Python 3 instalado em seu sistema.
-Instale a biblioteca Pygame:
+    Python 3.12.11 (linguagem de programação utilizada)
+    Pygame (biblioteca especializada para criação de jogos)
+    VS Studio Code (editor onde foi criado o jogo)
+    Github (plataforma onde o repositório foi guardado)
+    Pixelart (plataforma onde foi criado o personagem)
+    Figma (plataforma onde foram criados os elementos das fases)
+    Piskel (plataforma onde foram criados os sprites para animação)
+    Canva (plataforma onde foi criada a tela inicial)
 
-    pip install pygame
+Estrutura do código:
 
- Clone o repositório:
+    main.py - Carrega o display, gerencia as fases e atualiza os frames de animação e de movimento
+    assets - Contém os sprites (em png) de tudo que há no jogo e que são chamados em outras funções
+    item.py - Tira o item da tela ao ser coletado e o coloca em menor escala no inventário
+    personagem.py - Realiza a animação, movimento, pulo, gravidade, inversão de mundo e reset do jogador
+    uteis_do_personagem.py - Deixa os frames na escala correta e carrega a lista de frames a ser percorrida na animação
+    projetil.py - Carrega a imagem, o movimento e a hitbox dos projéteis lançados pelo jogador
+    niveis.py - Carrega a posição dos obstáculos e itens de cada fase, além de fazer o reset entre elas
+    sprites_do_nivel - Carrega as classes com os sprites de cada tipo de elemento de uma fase
+    uteis_do_nivel - Detecta a colisão do personagem com cada elemento de uma fase
 
-    git clone https://github.com/Pedro-glitch-370/Projeto_IP_Time3.git
+Conteúdos aplicados:
 
-Execute o jogo:
+    Comandos condicionais (ex: ao precisar pegar um item específico e clicar J para disparar)
+    Modularização do código (ex: ao importar três arquivos diferentes e suas classes no main.py)
+    Listas e laços de repetição (ex: ao percorrer os sprites do personagem e criar uma animação)
+    Programação orientada a objetos (ex: ao usar classes para diferenciar os tipos de elementos da fase)
 
-    python main.py
+Desafios e erros:
 
-🎮 Sobre o Jogo
+    Os maiores desafios enfrentados pelo grupo foram aprender do zero a utilização da biblioteca Pygame e a aplicação de POO (Programação orientada a objetos).
+    Os desafios foram lidados com organização e apoio mútuo para tirar as dúvidas uns dos outros sobre os assuntos, permitindo todo o grupo caminhar junto na elaboração do jogo.
+    Já o maior erro cometido foi
 
-Um jogo de plataforma e puzzle onde você controla um belo estudante da UFPE. Seu nome? Zé Pythomba. Ele estava descansando em um pé de pitomba e, infelizmente, acabou se engasgando com sua fruta favorita (ironia do destino, talvez?). Mas o incrível professor Pedro, perito em saúde e computação, fez uma máquina para ajudar nosso Zé Pytomba a voltar à vida.
-Porém, algo deu errado e isso fez Zé Pytomba voltar apenas como espírito. Então, por favor, ajude Zé Pytomba a recuperar todas as peças necessárias para a máquina voltar a funcionar.
-
-O jogo possui:
-
-Intro com narrativa em quadros
-
-Controles via teclado
-
-Fases e desafios
-
-Sons e efeitos visuais simples
-
-📚 Conteúdos Aplicados
-
-Durante o desenvolvimento do jogo, foram utilizados diversos conceitos fundamentais da programação:
-
-Variáveis e tipos de dados
-
-Estruturas de decisão e repetição
-
-Funções e modularização do código
-
-Manipulação de eventos e loops de jogo
-
-Programação orientada a objetos (caso aplicável)
-
-👥 Autoria
-
-Este projeto foi desenvolvido por: Ítalo, Pedro, Valci, Ezequiel, Vinícius e Anderson na disciplina de Introdução à Programação – UFPE
+Como rodar o Projeto:
+    
+    Primeiro, certifique-se de ter o Python 3 instalado em seu sistema.
+    Em seguida, instale a biblioteca Pygame: pip install pygame
+    Clone o repositório: git clone https://github.com/Pedro-glitch-370/Projeto_IP_Time3.git
+    Por fim, execute o jogo: python main.py
