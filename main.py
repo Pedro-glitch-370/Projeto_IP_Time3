@@ -39,12 +39,18 @@ while True:
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and (player.no_chao and player.esta_em_um_portal > 0):
             player.inverter_mundo_superior()
 
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and (player.magia and len(bola_de_fogo) < 3):
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and (player.magia and len(bola_de_fogo) < 1):
             bola_de_fogo.add(Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao, player.invertido))
 
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_r:
-            player.reset_do_player()
+            player.reset_do_player(50, 213)
             bola_de_fogo.empty()
+            if fase.fase_atual >= 3:
+                player.reset_do_player(350, 213)
+
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_q:
+            fase.fase_atual = 3
+            player.mola = True
 
 # ======================================================================================================== #
     
@@ -52,9 +58,12 @@ while True:
         
         # area que printa as frases
         fase.gerenciador_de_fases(tela, player)
-        if fase.final_da_fase:
+        if fase.final_da_fase and fase.fase_atual < 3:
             fase.reset_e_avanca_fase()
-            player.reset_do_player()
+            player.reset_do_player(50, 213)
+        elif fase.fase_atual == 3:
+            fase.reset_e_avanca_fase()
+            player.reset_do_player(350, 213)
 
         # Personagem da tela
         player.movimento() # Movimentação do personagem

@@ -62,14 +62,14 @@ class chao(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(bottomleft = (x,y))
 
 
-class Serra(pygame.sprite.Sprite):
-    def __init__(self,x,y):
+class Espinho(pygame.sprite.Sprite):
+    def __init__(self, x, y, grau = 0, tamanho = 1):
         super().__init__()
 
         self.image = pygame.transform.rotozoom(
         pygame.image.load('assets/scenario/serras/serra1.png').convert_alpha(),
-        180,
-        1
+        grau,
+        tamanho
         )
         self.rect = self.image.get_rect(bottomleft = (x,y))
 

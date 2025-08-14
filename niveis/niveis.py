@@ -5,12 +5,9 @@ from niveis.sprites_do_nivel import totem
 from niveis.sprites_do_nivel import chao
 from niveis.sprites_do_nivel import Parede
 from niveis.sprites_do_nivel import Portal
-from niveis.sprites_do_nivel import Serra
-from niveis.sprites_do_nivel import serra_animada
+from niveis.sprites_do_nivel import Espinho
 
-
-
-serras = pygame.sprite.Group()
+espinhos = pygame.sprite.Group()
 paredes = pygame.sprite.Group()
 portais = pygame.sprite.Group()
 totens = pygame.sprite.Group()
@@ -32,10 +29,12 @@ class nivel:
         self.final_da_fase = False
         self.final_de_jogo = False
         
-        self.mola = Item('self.mola', 'assets/colecionaveis/mola (pulo).png',
+        self.mola = Item('mola', 'assets/colecionaveis/mola (pulo).png',
         (295, 350), 0.65, (740, 53), 0.55)
         self.grimorio = Item('grimorio', 'assets/colecionaveis/grimorio (tiro).png',
-        (570, 440), 0.95, (685, 49), 0.7)
+        (530, 430), 0.95, (685, 49), 0.7)
+        self.engrenagem = Item('engrenagem', 'assets/colecionaveis/engrenagem.png',
+        (500, 200), 0.8, (620, 66), 0.6)
 
     def reset_e_avanca_fase(self):
         # 1. Incrementa a fase atual
@@ -46,6 +45,7 @@ class nivel:
         portais.empty()
         totens.empty()
         plataformas.empty()
+        espinhos.empty()
 
         # 3. Reseta as flags para a próxima fase
         self.ta_no_totem = False
@@ -57,7 +57,7 @@ class nivel:
             self.primeira_fase(tela, player)
         elif self.fase_atual == 2:
             self.segunda_fase(tela, player)
-        elif self.fase_atual == 3:
+        elif self.fase_atual >= 3:
             self.terceira_fase(tela, player)
 
     # costrução das fases
@@ -122,7 +122,6 @@ class nivel:
             
             plataformas.add(chao(180,166))
             plataformas.add(chao(50,140))
-
             plataformas.add(chao(190,360))
             plataformas.add(chao(250,360))
             plataformas.add(chao(550,360))
@@ -138,20 +137,20 @@ class nivel:
 
             totens.add(totem(400,211,2))
         
-        if len(serras) == 0:
+        if len(espinhos) == 0:
 
-            serras.add(Serra(355, 333))
-            serras.add(Serra(444, 333))
+            espinhos.add(Espinho(355, 333, 180))
+            espinhos.add(Espinho(444, 333, 180))
 
         # Desenha os sprites da fase 2
         paredes.draw(tela)
         portais.draw(tela)
         totens.draw(tela)
         plataformas.draw(tela)
-        serras.draw(tela)
+        espinhos.draw(tela)
 
         # Lógica de colisão para a fase 2
-        self.ta_no_totem = colisao(player, paredes, portais, totens, plataformas, serras)
+        self.ta_no_totem = colisao(player, paredes, portais, totens, plataformas, espinhos)
         if self.ta_no_totem:
             self.final_da_fase = True
 
@@ -162,9 +161,7 @@ class nivel:
         tela.blit(self.plataforma_normal_sup, self.plataforma_normal_ret)
         tela.blit(self.plataforma_invertida_sup, self.plataforma_invertida_ret)
         self.mola.colocar_no_inventario(tela)
-        self.grimorio.colocar_no_inventario(tela)
 
-        # coloca o item
         if self.grimorio.visivel:
             self.grimorio.desenhar(tela)
             self.grimorio.checar_colisao(player.hit_box)
@@ -173,42 +170,42 @@ class nivel:
             item_coletado.append(self.grimorio)
             player.magia = True
 
-        if len(paredes) == 0 :
+        if self.engrenagem.visivel:
+            self.engrenagem.desenhar(tela)
+            self.engrenagem.checar_colisao(player.hit_box)
+        if self.engrenagem.coletado:
+            self.engrenagem.colocar_no_inventario(tela)
+            item_coletado.append(self.engrenagem)
+            self.final_de_jogo = True
 
-            paredes.add(Parede(350,211))
+        if len(paredes) == 0:
+
+            paredes.add(Parede(450,211))
+        
+        if len(portais) == 0:
+
+            portais.add(Portal(60,211))
+            portais.add(Portal(60,288,True))
+
+            portais.add(Portal(700,211))
+            portais.add(Portal(700,288,True))
+
+
+        if len(espinhos) == 0:
+
+            espinhos.add(Espinho(270, 211, 0, 0.80))
+            espinhos.add(Espinho(360, 354, 180, 1.50))
 
         if len(plataformas) == 0:
             
-            plataformas.add(chao(180,166))
-            plataformas.add(chao(50,140))
+            plataformas.add(chao(220,166))
 
-            plataformas.add(chao(190,360))
-            plataformas.add(chao(250,360))
-            plataformas.add(chao(550,360))
-            plataformas.add(chao(600,360))
-            plataformas.add(chao(660,360))
+            plataformas.add(chao(240,360))
+            plataformas.add(chao(520,360))
 
-        if len(portais) == 0:
-
-            portais.add(Portal(50,120))
-            portais.add(Portal(660,360,True))
-        
-        if len(totens) == 0:
-
-            totens.add(totem(400,211,2))
-        
-        if len(serras) == 0:
-
-            serras.add(Serra(355, 333))
-            serras.add(Serra(444, 333))
-
-        # Desenha os sprites da fase 2
         paredes.draw(tela)
         portais.draw(tela)
-        totens.draw(tela)
         plataformas.draw(tela)
-        serras.draw(tela)
+        espinhos.draw(tela)
 
-        self.ta_no_totem = colisao(player, paredes, portais, totens, plataformas)
-        if self.ta_no_totem:
-            self.final_da_fase = True
+        colisao(player, paredes, portais, totens, plataformas, espinhos, 3)
