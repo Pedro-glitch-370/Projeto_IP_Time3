@@ -3,6 +3,7 @@ from sys import exit
 from personagem.personagem import jogador
 from personagem.projetil import Projétil
 from niveis.niveis import nivel
+from intro.intro import Intro
 
 pygame.init()
 
@@ -19,10 +20,11 @@ bola_de_fogo = pygame.sprite.Group() # objeto das "bolas de fogo"
 clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
 # ====================================================================================================== #
+intro = Intro()
+intro.rodar(tela, clock)
 
 # Loop principal do jogo
 while True:
-
     executando = True
     for entrada in pygame.event.get():
         if entrada.type == pygame.QUIT:
@@ -55,7 +57,6 @@ while True:
 # ======================================================================================================== #
     
     if executando:
-        
         # area que printa as frases
         fase.gerenciador_de_fases(tela, player)
         if fase.final_da_fase and fase.fase_atual < 3:
