@@ -48,7 +48,7 @@ Este é um projeto desenvolvido para a disciplina de Introdução à Programaç�
 
     main.py - Carrega o display, gerencia as fases e atualiza os frames de animação e de movimento
     
-    assets - Contém os sprites (em png) de tudo que há no jogo e que são chamados em outras funções
+    assets.py - Contém os sprites (em png) de tudo que há no jogo e que são chamados em outras funções
     
     item.py - Tira o item da tela ao ser coletado e o coloca em menor escala no inventário
     
@@ -60,9 +60,13 @@ Este é um projeto desenvolvido para a disciplina de Introdução à Programaç�
     
     niveis.py - Carrega a posição dos obstáculos e itens de cada fase, além de fazer o reset entre elas
     
-    sprites_do_nivel - Carrega as classes com os sprites de cada tipo de elemento de uma fase
+    sprites_do_nivel.py - Carrega as classes com os sprites de cada tipo de elemento de uma fase
     
-    uteis_do_nivel - Detecta a colisão do personagem com cada elemento de uma fase
+    uteis_do_nivel.py - Detecta a colisão do personagem com cada elemento de uma fase
+
+    intro.py - Executa a tela inicial com a história do jogo, menu e música própria
+
+    imagem_e_texto.py - Carrega as imagens e seus respectivos textos, em ordem, para serem usados na intro
 
 💡Conteúdos aplicados:
 
