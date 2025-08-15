@@ -109,6 +109,7 @@ class nivel:
         self.ta_no_totem = colisao(player, paredes, portais, totens)
         if self.ta_no_totem:
             self.final_da_fase = True
+            pygame.mixer.music.stop()
 
     def segunda_fase(self, tela, player):
         '''Lógica para a segunda fase'''

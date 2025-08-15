@@ -9,7 +9,7 @@ pygame.init()
 
 # tela do jogo
 tela = pygame.display.set_mode((800, 500))
-pygame.display.set_caption('As aventuras de Pytomba')
+pygame.display.set_caption('As aventuras de Ze Pythomba')
 
 # renderiza cada fase em especifico 
 fase = nivel()
@@ -27,6 +27,11 @@ intro = Intro()
 intro.rodar(tela, clock)
 start_som.play()
 # Loop principal do jogo
+
+pygame.mixer.music.load("assets/sons/musicas/nivel1.mp3")
+pygame.mixer.music.set_volume(0.4)
+pygame.mixer.music.play(-1)
+
 while True:
 
     executando = True
@@ -72,9 +77,20 @@ while True:
         if fase.final_da_fase and fase.fase_atual < 3:
             fase.reset_e_avanca_fase()
             player.reset_do_player(50, 213)
+
+            if fase.fase_atual == 2:
+                pygame.mixer.music.stop()
+                pygame.mixer.music.load("assets/sons/musicas/nivel2.mp3")
+                pygame.mixer.music.set_volume(0.3)
+                pygame.mixer.music.play(-1)
+
         elif fase.fase_atual == 3:
             fase.reset_e_avanca_fase()
             player.reset_do_player(350, 213)
+            pygame.mixer.music.stop()
+            pygame.mixer.music.load("assets/sons/musicas/nivel3.mp3")
+            pygame.mixer.music.set_volume(0.3)
+            pygame.mixer.music.play(-1)
 
         # Personagem da tela
         player.movimento() # Movimentação do personagem
