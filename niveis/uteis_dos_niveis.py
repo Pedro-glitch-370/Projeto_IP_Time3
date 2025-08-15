@@ -1,3 +1,5 @@
+import pygame
+
 def colisao(player, paredes = [], portais = [], totens = [], plataformas = [], espinhos = [], fase_atual = 0):
     '''Faz a detecção de colisão com algo'''
 
@@ -46,6 +48,9 @@ def colisao(player, paredes = [], portais = [], totens = [], plataformas = [], e
     # Faz a detecção do perosnagem com os espinhos
     for espinho in espinhos:
         if player.hit_box.colliderect(espinho.rect):
+            dano = pygame.mixer.Sound("assets/sons/efeitos/dano.wav")
+            dano.set_volume(0.4)
+            dano.play()
             player.reset_do_player(50, 213)
             if fase_atual == 3:
                 player.reset_do_player(300, 213)

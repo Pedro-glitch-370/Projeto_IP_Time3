@@ -21,6 +21,9 @@ class Item:
         if self.visivel and self.item_ret.colliderect(hit_box):
             self.visivel = False
             self.coletado = True
+            item = pygame.mixer.Sound("assets/sons/efeitos/item.wav")
+            item.set_volume(0.6)
+            item.play()
     
     def colocar_no_inventario(self, tela):
         if self.coletado:
