@@ -34,18 +34,18 @@ def colisao(player, paredes = [], portais = [], totens = [], plataformas = [], e
             player.esta_em_um_portal = 2
 
         else:
+            
             if player.esta_em_um_portal > 0:
                 player.esta_em_um_portal -= 0.6
             
+    # Faz a detecção do perosnagem com os totens
     for totem in totens:
         if player.hit_box.colliderect(totem.rect):
             return True
         
+    # Faz a detecção do perosnagem com os espinhos
     for espinho in espinhos:
         if player.hit_box.colliderect(espinho.rect):
             player.reset_do_player(50, 213)
             if fase_atual == 3:
                 player.reset_do_player(350, 213)
-
-            
-

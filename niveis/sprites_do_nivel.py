@@ -1,6 +1,7 @@
 import pygame
 
 class totem(pygame.sprite.Sprite):
+    '''cria os sprites dos totens'''
     def __init__(self,x,y,qual=1):
         super().__init__()
 
@@ -20,9 +21,10 @@ class totem(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(bottomleft = (x,y))
 
 class Portal(pygame.sprite.Sprite):
-    '''coloca as paredes em seus devidos locais'''
+    '''coloca as portais em seus devidos locais'''
     def __init__(self,x,y,invertido=False):
         super().__init__()
+
         if invertido:
             self.image = pygame.transform.rotozoom(
             pygame.image.load('assets/scenario/portal invertido.png').convert_alpha(),
@@ -51,6 +53,7 @@ class Parede(pygame.sprite.Sprite):
             self.rect = self.image.get_rect(bottomleft = (x,y))
 
 class chao(pygame.sprite.Sprite):
+    '''cria os sprites do chão'''
     def __init__(self,x,y):
         super().__init__()
 
@@ -61,23 +64,14 @@ class chao(pygame.sprite.Sprite):
         )
         self.rect = self.image.get_rect(bottomleft = (x,y))
 
-
 class Espinho(pygame.sprite.Sprite):
+    '''cria os sprites do espinhos'''
     def __init__(self, x, y, grau = 0, tamanho = 1):
         super().__init__()
 
         self.image = pygame.transform.rotozoom(
-        pygame.image.load('assets/scenario/serras/serra1.png').convert_alpha(),
+        pygame.image.load('assets/scenario/espinho.png').convert_alpha(),
         grau,
         tamanho
         )
         self.rect = self.image.get_rect(bottomleft = (x,y))
-
-def serra_animada():
-
-    sprites_da_serra = [pygame.image.load(f'assets/scenario/serras/serra{i}.png') for i in range(1, 6)]
-    sprite_atual = 0
-    sprite_atual += 0.07 # velocidade de 'troca'
-    if sprite_atual >= len(sprites_da_serra): # troca as animações da direita 
-        sprite_atual = 0
-    return sprites_da_serra[int(sprite_atual)]

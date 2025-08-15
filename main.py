@@ -25,6 +25,7 @@ intro.rodar(tela, clock)
 
 # Loop principal do jogo
 while True:
+
     executando = True
     for entrada in pygame.event.get():
         if entrada.type == pygame.QUIT:
@@ -50,7 +51,7 @@ while True:
             if fase.fase_atual >= 3:
                 player.reset_do_player(350, 213)
 
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_q:
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_F1:
             fase.fase_atual = 3
             player.mola = True
 

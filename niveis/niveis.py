@@ -7,11 +7,14 @@ from niveis.sprites_do_nivel import Parede
 from niveis.sprites_do_nivel import Portal
 from niveis.sprites_do_nivel import Espinho
 
+# cria as variaveis que vaõ armazenar os sprites
 espinhos = pygame.sprite.Group()
 paredes = pygame.sprite.Group()
 portais = pygame.sprite.Group()
 totens = pygame.sprite.Group()
 plataformas = pygame.sprite.Group()
+
+# lista dos itens coletados
 item_coletado = []
 
 class nivel:
@@ -37,6 +40,7 @@ class nivel:
         (500, 200), 0.8, (620, 66), 0.6)
 
     def reset_e_avanca_fase(self):
+        '''reseta a jogo para o estado inicial'''
         # 1. Incrementa a fase atual
         self.fase_atual += 1
         
@@ -139,17 +143,15 @@ class nivel:
         
         if len(espinhos) == 0:
 
-            espinhos.add(Espinho(355, 333, 180))
-            espinhos.add(Espinho(444, 333, 180))
+            espinhos.add(Espinho(330, 311, 180))
+            espinhos.add(Espinho(445, 311, 180))
 
-        # Desenha os sprites da fase 2
         paredes.draw(tela)
         portais.draw(tela)
         totens.draw(tela)
         plataformas.draw(tela)
         espinhos.draw(tela)
 
-        # Lógica de colisão para a fase 2
         self.ta_no_totem = colisao(player, paredes, portais, totens, plataformas, espinhos)
         if self.ta_no_totem:
             self.final_da_fase = True
@@ -190,15 +192,14 @@ class nivel:
             portais.add(Portal(700,211))
             portais.add(Portal(700,288,True))
 
-
         if len(espinhos) == 0:
 
-            espinhos.add(Espinho(270, 211, 0, 0.80))
-            espinhos.add(Espinho(360, 354, 180, 1.50))
+            espinhos.add(Espinho(230, 211, 0, 0.80))
+            espinhos.add(Espinho(340, 322, 180, 1.50))
 
         if len(plataformas) == 0:
             
-            plataformas.add(chao(220,166))
+            plataformas.add(chao(200,166))
 
             plataformas.add(chao(240,360))
             plataformas.add(chao(520,360))
