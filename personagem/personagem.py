@@ -61,9 +61,10 @@ class jogador:
 
     def gravidade(self):
         '''Implementa a gravidade do zé'''
+
         self.velocidade_vertical += self.gravidade_do_personagem
         self.hit_box.y += self.velocidade_vertical
-        
+
         # Limite inferior (mundo normal)
         if self.hit_box.bottom >= 213 and not self.invertido:
             self.hit_box.bottom = 213
@@ -78,6 +79,7 @@ class jogador:
 
     def update(self):
         '''Junta tudo em uma só implementação, faz as atualizações das sprites dele andando, parado e atualiza a gravidade e o lançamento da bola de fogo'''
+
         self.movimento() 
         self.gravidade()
         self.animacao()
@@ -127,6 +129,7 @@ class jogador:
         self.gravidade_do_personagem = -1
 
     def reset_do_player(self, x, y):
+        '''reseta o player para o seu estado original'''
 
         # reseta todos os sprites, surface e variaveis de controles cruciais
         self.parado_para_esquerda, self.parado_para_direita, self.sprite_atual, self.sprites_esquerda, self.sprites_direita = ze_animado('assets/sprite Zé Pythomba/animacoes do ze normal')

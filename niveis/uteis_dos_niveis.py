@@ -48,4 +48,4 @@ def colisao(player, paredes = [], portais = [], totens = [], plataformas = [], e
         if player.hit_box.colliderect(espinho.rect):
             player.reset_do_player(50, 213)
             if fase_atual == 3:
-                player.reset_do_player(350, 213)
+                player.reset_do_player(300, 213)

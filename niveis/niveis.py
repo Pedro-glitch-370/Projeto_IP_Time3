@@ -35,9 +35,9 @@ class nivel:
         self.mola = Item('mola', 'assets/colecionaveis/mola (pulo).png',
         (295, 350), 0.65, (740, 53), 0.55)
         self.grimorio = Item('grimorio', 'assets/colecionaveis/grimorio (tiro).png',
-        (530, 430), 0.95, (685, 49), 0.7)
+        (510, 430), 0.95, (685, 49), 0.7)
         self.engrenagem = Item('engrenagem', 'assets/colecionaveis/engrenagem.png',
-        (500, 200), 0.8, (620, 66), 0.6)
+        (490, 200), 0.8, (620, 66), 0.6)
 
     def reset_e_avanca_fase(self):
         '''reseta a jogo para o estado inicial'''
@@ -182,27 +182,27 @@ class nivel:
 
         if len(paredes) == 0:
 
-            paredes.add(Parede(450,211))
+            paredes.add(Parede(410,211))
         
         if len(portais) == 0:
 
-            portais.add(Portal(60,211))
-            portais.add(Portal(60,288,True))
+            portais.add(Portal(20,211))
+            portais.add(Portal(20,288,True))
 
             portais.add(Portal(700,211))
             portais.add(Portal(700,288,True))
 
         if len(espinhos) == 0:
 
-            espinhos.add(Espinho(230, 211, 0, 0.80))
-            espinhos.add(Espinho(340, 322, 180, 1.50))
+            espinhos.add(Espinho(210, 211, 0, 0.80))
+            espinhos.add(Espinho(320, 322, 180, 1.50))
 
         if len(plataformas) == 0:
             
-            plataformas.add(chao(200,166))
+            plataformas.add(chao(150,166))
 
-            plataformas.add(chao(240,360))
-            plataformas.add(chao(520,360))
+            plataformas.add(chao(220,360))
+            plataformas.add(chao(500,360))
 
         paredes.draw(tela)
         portais.draw(tela)
