@@ -68,7 +68,7 @@ while True:
     
     if executando:
         # area que printa as frases
-        fase.gerenciador_de_fases(tela, player)
+        fase.gerenciador_de_fases(tela, player, bola_de_fogo)
         if fase.final_da_fase and fase.fase_atual < 3:
             fase.reset_e_avanca_fase()
             player.reset_do_player(50, 213)

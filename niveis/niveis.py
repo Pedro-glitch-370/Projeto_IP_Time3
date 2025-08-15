@@ -6,6 +6,7 @@ from niveis.sprites_do_nivel import chao
 from niveis.sprites_do_nivel import Parede
 from niveis.sprites_do_nivel import Portal
 from niveis.sprites_do_nivel import Espinho
+from niveis.sprites_do_nivel import Boss
 
 # cria as variaveis que vaõ armazenar os sprites
 espinhos = pygame.sprite.Group()
@@ -13,6 +14,7 @@ paredes = pygame.sprite.Group()
 portais = pygame.sprite.Group()
 totens = pygame.sprite.Group()
 plataformas = pygame.sprite.Group()
+boss = Boss(490, 216)
 
 # lista dos itens coletados
 item_coletado = []
@@ -55,17 +57,17 @@ class nivel:
         self.ta_no_totem = False
         self.final_da_fase = False
 
-    def gerenciador_de_fases(self, tela, player):
+    def gerenciador_de_fases(self, tela, player, projetil):
         '''Função que decide qual fase exibir'''
         if self.fase_atual == 1:
-            self.primeira_fase(tela, player)
+            self.primeira_fase(tela, player, projetil)
         elif self.fase_atual == 2:
-            self.segunda_fase(tela, player)
+            self.segunda_fase(tela, player, projetil)
         elif self.fase_atual >= 3:
-            self.terceira_fase(tela, player)
+            self.terceira_fase(tela, player, projetil)
 
     # costrução das fases
-    def primeira_fase(self, tela, player):
+    def primeira_fase(self, tela, player, a):
         '''primeira fase em sí'''
 
         # printa o primeiro nivel inteiro na tela
@@ -110,7 +112,7 @@ class nivel:
         if self.ta_no_totem:
             self.final_da_fase = True
 
-    def segunda_fase(self, tela, player):
+    def segunda_fase(self, tela, player, a):
         '''Lógica para a segunda fase'''
 
         tela.blit(self.tela_sup, (0, 0))
@@ -156,7 +158,7 @@ class nivel:
         if self.ta_no_totem:
             self.final_da_fase = True
 
-    def terceira_fase(self, tela, player):
+    def terceira_fase(self, tela, player, projeteis):
         '''logica terceira fase'''
 
         tela.blit(self.tela_sup, (0, 0))
@@ -171,15 +173,7 @@ class nivel:
             self.grimorio.colocar_no_inventario(tela)
             item_coletado.append(self.grimorio)
             player.magia = True
-
-        if self.engrenagem.visivel:
-            self.engrenagem.desenhar(tela)
-            self.engrenagem.checar_colisao(player.hit_box)
-        if self.engrenagem.coletado:
-            self.engrenagem.colocar_no_inventario(tela)
-            item_coletado.append(self.engrenagem)
-            self.final_de_jogo = True
-
+        
         if len(paredes) == 0:
 
             paredes.add(Parede(410,211))
@@ -208,5 +202,20 @@ class nivel:
         portais.draw(tela)
         plataformas.draw(tela)
         espinhos.draw(tela)
+        if not boss.boss_morto:
+            tela.blit(boss.image, boss.rect)
+
+        for projetil in projeteis:
+            if projetil.rect.colliderect(boss):
+                boss.boss_morto = True
+
+        if boss.boss_morto:
+            if self.engrenagem.visivel:
+                self.engrenagem.desenhar(tela)
+                self.engrenagem.checar_colisao(player.hit_box)
+            if self.engrenagem.coletado:
+                self.engrenagem.colocar_no_inventario(tela)
+                item_coletado.append(self.engrenagem)
+                self.final_de_jogo = True
 
         colisao(player, paredes, portais, totens, plataformas, espinhos, 3)

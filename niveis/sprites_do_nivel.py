@@ -75,3 +75,18 @@ class Espinho(pygame.sprite.Sprite):
         tamanho
         )
         self.rect = self.image.get_rect(bottomleft = (x,y))
+
+class Boss:
+    '''cria os sprites do boss'''
+    def __init__(self, x, y, grau = 0, tamanho = 1.3):
+        super().__init__()
+
+        self.boss_morto = False
+
+        self.image = pygame.transform.rotozoom(
+        pygame.image.load('assets/scenario/pedro_invertido.png'),
+        grau,
+        tamanho
+        )
+
+        self.rect = self.image.get_rect(bottomleft = (x,y))
