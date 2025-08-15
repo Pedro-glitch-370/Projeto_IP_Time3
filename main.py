@@ -29,7 +29,7 @@ start_som.play()
 # Loop principal do jogo
 
 pygame.mixer.music.load("assets/sons/musicas/nivel1.mp3")
-pygame.mixer.music.set_volume(0.4)
+pygame.mixer.music.set_volume(0.25)
 pygame.mixer.music.play(-1)
 
 while True:
@@ -81,7 +81,7 @@ while True:
             if fase.fase_atual == 2:
                 pygame.mixer.music.stop()
                 pygame.mixer.music.load("assets/sons/musicas/nivel2.mp3")
-                pygame.mixer.music.set_volume(0.3)
+                pygame.mixer.music.set_volume(0.25)
                 pygame.mixer.music.play(-1)
 
         elif fase.fase_atual == 3:
