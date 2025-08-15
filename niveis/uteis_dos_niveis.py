@@ -53,4 +53,4 @@ def colisao(player, paredes = [], portais = [], totens = [], plataformas = [], e
             dano.play()
             player.reset_do_player(50, 213)
             if fase_atual == 3:
-                player.reset_do_player(350, 213)
+                player.reset_do_player(300, 213)

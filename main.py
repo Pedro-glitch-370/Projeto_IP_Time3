@@ -63,7 +63,7 @@ while True:
             player.reset_do_player(50, 213)
             bola_de_fogo.empty()
             if fase.fase_atual >= 3:
-                player.reset_do_player(350, 213)
+                player.reset_do_player(300, 213)
 
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_F1:
             fase.fase_atual = 3
@@ -73,7 +73,7 @@ while True:
     
     if executando:
         # area que printa as frases
-        fase.gerenciador_de_fases(tela, player)
+        fase.gerenciador_de_fases(tela, player, bola_de_fogo)
         if fase.final_da_fase and fase.fase_atual < 3:
             fase.reset_e_avanca_fase()
             player.reset_do_player(50, 213)
@@ -91,6 +91,8 @@ while True:
             pygame.mixer.music.load("assets/sons/musicas/nivel3.mp3")
             pygame.mixer.music.set_volume(0.3)
             pygame.mixer.music.play(-1)
+
+
 
         # Personagem da tela
         player.movimento() # Movimentação do personagem
