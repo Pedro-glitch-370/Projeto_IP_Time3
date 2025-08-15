@@ -22,7 +22,7 @@ class Item:
             self.visivel = False
             self.coletado = True
             item = pygame.mixer.Sound("assets/sons/efeitos/item.wav")
-            item.set_volume(0.6)
+            item.set_volume(0.3)
             item.play()
     
     def colocar_no_inventario(self, tela):
