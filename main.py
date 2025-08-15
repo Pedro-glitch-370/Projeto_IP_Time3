@@ -65,9 +65,6 @@ while True:
             if fase.fase_atual >= 3:
                 player.reset_do_player(300, 213)
 
-        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_F1:
-            fase.fase_atual = 3
-            player.mola = True
 
 # ======================================================================================================== #
     
@@ -92,7 +89,21 @@ while True:
             pygame.mixer.music.set_volume(0.3)
             pygame.mixer.music.play(-1)
 
+        if fase.final_de_jogo:
+            pygame.mixer.music.stop()
+            pygame.mixer.music.load("assets/sons/musicas/musica4.mp3")
+            pygame.mixer.music.set_volume(0.7)
+            pygame.mixer.music.play(-1)
 
+            for foto in ["assets/tela_final/foto1.png", "assets/tela_final/foto2.png", "assets/tela_final/foto3.png"]:
+                tela.fill((0, 0, 0))  # limpa a tela
+                tela.blit(pygame.image.load(foto), (0, 0))
+                pygame.display.update()
+                pygame.time.delay(8000)
+
+                if foto == "assets/tela_final/foto3.png":
+                    pygame.quit()
+                    exit()
 
         # Personagem da tela
         player.movimento() # Movimentação do personagem
