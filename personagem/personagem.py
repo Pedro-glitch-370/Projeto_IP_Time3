@@ -50,14 +50,17 @@ class jogador:
 
     def pulo(self):
         '''pula'''
+        pulo = pygame.mixer.Sound("assets/sons/efeitos/pulo.wav")
         if self.mola and self.no_chao:
             if not self.invertido:
                 self.velocidade_vertical = -13
                 self.no_chao = False
+                pulo.play()
 
             if self.invertido:
                 self.velocidade_vertical = 13
                 self.no_chao = False
+                pulo.play()
 
     def gravidade(self):
         '''Implementa a gravidade do zé'''

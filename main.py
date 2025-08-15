@@ -19,10 +19,13 @@ player = jogador() # objeto do jogador
 bola_de_fogo = pygame.sprite.Group() # objeto das "bolas de fogo"
 clock = pygame.time.Clock() # clock para cotrolar o FPS do jogo
 
+start_som = pygame.mixer.Sound("assets/sons/efeitos/start.wav")
+tiro = pygame.mixer.Sound("assets/sons/efeitos/tiro.wav")
+transicao = pygame.mixer.Sound("assets/sons/efeitos/transicao.wav")
 # ====================================================================================================== #
 intro = Intro()
 intro.rodar(tela, clock)
-
+start_som.play()
 # Loop principal do jogo
 while True:
 
@@ -38,12 +41,18 @@ while True:
 
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_s and (player.no_chao and player.esta_em_um_portal > 0):
             player.inverter_mundo_inferior()
+            transicao.set_volume(0.3)
+            transicao.play()
 
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_w and (player.no_chao and player.esta_em_um_portal > 0):
             player.inverter_mundo_superior()
+            transicao.set_volume(0.3)
+            transicao.play()
 
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_j and (player.magia and len(bola_de_fogo) < 1):
             bola_de_fogo.add(Projétil(player.hit_box.centerx, player.hit_box.centery, player.direcao, player.invertido))
+            tiro.set_volume(0.4)
+            tiro.play()
 
         if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_r:
             player.reset_do_player(50, 213)
