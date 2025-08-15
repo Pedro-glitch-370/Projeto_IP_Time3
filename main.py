@@ -63,8 +63,11 @@ while True:
             player.reset_do_player(50, 213)
             bola_de_fogo.empty()
             if fase.fase_atual >= 3:
-                player.reset_do_player(300, 213)
+                player.reset_do_player(250, 213)
 
+        if entrada.type == pygame.KEYDOWN and entrada.key == pygame.K_F1:
+            fase.fase_atual = 3
+            player.mola = True
 
 # ======================================================================================================== #
     
